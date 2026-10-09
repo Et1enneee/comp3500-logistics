@@ -1,12 +1,12 @@
 {
   "version": "v0.4.2-delivery",
-  "created_at_utc": "2026-11-30T05:19:36.882Z",
+  "created_at_utc": "2026-11-30T05:19:36.996Z",
   "derived_from": {
     "upstream_commit": "eddab17be9a29b7fb11769b60ac6afce1b3288c0",
     "upstream_source_zip_sha256": "92b1a918b99e99245079ef70e1761df55c83598f857f4760fd94c0190c545d24",
     "note": "Incremental development on the accepted v0.3.1 foundation; the core business chain was not rewritten, and neither the framework nor Prisma major versions were upgraded."
   },
-  "file_count": 209,
+  "file_count": 212,
   "source_files": {
     ".gitignore": "9e1e6b4f373f7905787276c9dd20e6c047f2427e76a409e154c745c3aeef20d7",
     "AGENTS.md": "063098f6cb31bb44c6f8fbea25b3876de7ee1e5f7d00a50dbab506f6415eb7f0",
@@ -79,6 +79,9 @@
     "docs/contracts/get-order.example.json": "fdfe7ce3a22d9cc4038c02aa9959d951be2184afb19f1bab6d176437d20408cb",
     "docs/contracts/glossary.md": "6228ab07068cc49dc3d3bb0aa534ea10b7cb09cc1ccb96378bebe39533bdfd9f",
     "docs/contracts/state-machine.md": "c31cdc67c2f276ae96262b1aa889e23506322b9c2fecbb9a161bb1b3a1ccf1c7",
+    "docs/design/adr/ADR-001-layered-architecture.md": "cbb373974be2a87da7fe6b32b8928ce1db207936e575d4551ec7b063a38509e8",
+    "docs/design/adr/ADR-002-atomic-confirmation.md": "a2966995e7d477e3b5eb04e41952317254dfb272273632ad79782f28468828ec",
+    "docs/design/adr/ADR-003-table-driven-lifecycle.md": "4587ee4037a5eb856cd56025cb627a49c7af52d9dc78f76aaaf704106cdb15a6",
     "docs/diagrams/architecture.puml": "94b346de4deb920d6b1ef1283fa9da156d414776752459b72356222586e72187",
     "docs/diagrams/architecture.svg": "fdc3a3c241cf26b6402305ae211f7b1511fea86cc5c06ca1ad90f6a2d6b340b7",
     "docs/diagrams/compliance.md": "1d980221680941c430143632add8200506ec93e1014acd6f4cf1116d70ff06fb",
