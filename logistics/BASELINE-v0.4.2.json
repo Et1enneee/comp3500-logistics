@@ -1,12 +1,12 @@
 {
   "version": "v0.4.2-delivery",
-  "created_at_utc": "2026-11-30T05:19:37.103Z",
+  "created_at_utc": "2026-11-30T05:19:37.214Z",
   "derived_from": {
     "upstream_commit": "eddab17be9a29b7fb11769b60ac6afce1b3288c0",
     "upstream_source_zip_sha256": "92b1a918b99e99245079ef70e1761df55c83598f857f4760fd94c0190c545d24",
     "note": "Incremental development on the accepted v0.3.1 foundation; the core business chain was not rewritten, and neither the framework nor Prisma major versions were upgraded."
   },
-  "file_count": 213,
+  "file_count": 214,
   "source_files": {
     ".gitignore": "9e1e6b4f373f7905787276c9dd20e6c047f2427e76a409e154c745c3aeef20d7",
     "AGENTS.md": "063098f6cb31bb44c6f8fbea25b3876de7ee1e5f7d00a50dbab506f6415eb7f0",
@@ -127,6 +127,7 @@
     "docs/process/increments.md": "6f6e688d49ffe69b8f49505816623fe0d6eccb4bee84366531e0189fb809505f",
     "docs/process/report-baseline-procedure.md": "84698daa6b5afde2b8d10cb3ba9eb17d7cf2664279828652f9d0abaf56bd51ea",
     "docs/process/reviews/01-planning-2026-10-11.md": "76272f21347bfc66e6e9fc30b069023042910c490df3803a4a9476fcc776ef2c",
+    "docs/process/reviews/02-requirements-review-2026-10-17.md": "22929637e580ac8a7b997c29c4ab34b06654d88da7251304bf45cdd644908b8c",
     "docs/process/risks.md": "27d68704028fe425ba51fb0fb4fbf62f141958a492efd8a3b6fad8caae8edb49",
     "docs/process/usability.md": "7f9f2734aa65133ad430d435208fe13277b87634dda5238c43a66628a8cd6396",
     "docs/reference/legacy/traceability-v0.md": "3c88f51d54b94eda667db472d0707bc3d0cb22dea5203df03475205dba18d6c4",
