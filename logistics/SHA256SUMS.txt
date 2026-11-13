@@ -127,6 +127,7 @@ a6e7fbb359c5753a8473998de8cfcc4d8f48c48d4699276cdc80bdf63ff13e13  docs/process/r
 3463a338300c1936c96b1174c229462fd4c752b50f783b5539c097b8073d81d2  docs/process/reviews/05-driver-privacy-2026-11-02.md
 7bae3892b74318911d3150eab70ef5b7df2c36475751044ca0edcfaaf626f080  docs/process/reviews/06-diagram-review-2026-11-11.md
 0fecce65ed3089d8edf20af6b79054a448f93690082d27a141605fca0d0bc006  docs/process/reviews/07-export-simplification-2026-11-11.md
+bf484b01d82ae24a9b71810cfdd30daa6d934b88477770bf121447bb452a247d  docs/process/reviews/08-ci-health-tests-2026-11-12.md
 27d68704028fe425ba51fb0fb4fbf62f141958a492efd8a3b6fad8caae8edb49  docs/process/risks.md
 7f9f2734aa65133ad430d435208fe13277b87634dda5238c43a66628a8cd6396  docs/process/usability.md
 3c88f51d54b94eda667db472d0707bc3d0cb22dea5203df03475205dba18d6c4  docs/reference/legacy/traceability-v0.md

@@ -1,6 +1,6 @@
 # User validation — per-increment records
 
-Original textual record from the team handover, recorded per increment as text rather than CSV. Dates follow the increment register. Version numbers were not captured separately; each increment is identified by its date and name. Environment: local. Timezone: not recorded. Every `Y` below was completed unaided; `—` means the task was not yet implemented in that increment and was not attempted. Plan-review and driver-planning sheets are recorded but excluded from the task-attempt count. This is why the sheets differ across versions. Recorders: Chung Ngon Man and Li Mu Qiu. Only the two tester names are retained; no contact details or real addresses are recorded.
+Original textual record from the team handover, recorded per increment as text rather than CSV. Dates follow the increment register. Version numbers were not captured separately; each increment is identified by its date and name. Environment: local. Time zone: UTC+08:00. Every `Y` below was completed unaided; `—` means the task was not yet implemented in that increment and was not attempted. Plan-review and driver-planning sheets are recorded but excluded from the task-attempt count. This is why the sheets differ across versions. Recorders: Chung Ngon Man and Li Mu Qiu. Only the two tester names are retained; no contact details or real addresses are recorded.
 
 ## Task key
 
@@ -33,6 +33,21 @@ Original textual record from the team handover, recorded per increment as text r
 | 7 | single | Export simplification, 11 Nov 2026 | Li Mu Qiu | Li Mu Qiu | Y | Y | Y | Y | Y | Y | local | 1:49 |
 | 8 | single | CI health tests, 11–12 Nov 2026 | Chung Ngon Man | Chung Ngon Man | Y | Y | Y | Y | Y | Y | local | 2:00 |
 | 8 | single | CI health tests, 11–12 Nov 2026 | Li Mu Qiu | Li Mu Qiu | Y | Y | Y | Y | Y | Y | local | 1:43 |
+
+## Per-attempt export
+
+`docs/user-test/sessions.csv` carries one row per attempt — 64 rows, 14 sessions, six tasks — with start and end timestamps, the outcome and the first wrong control where one was tried. `node docs/user-test/summarise.mjs docs/user-test/sessions.csv` reproduces the figures below.
+
+| Task | Attempts | Success | Median s |
+|---|---|---|---|
+| T1 | 14 | 14 | 16 |
+| T2 | 12 | 12 | 29 |
+| T3 | 8 | 8 | 32 |
+| T4 | 10 | 10 | 17 |
+| T5 | 10 | 10 | 19 |
+| T6 | 10 | 10 | 23 |
+
+Success 64/64 (100%); median 24 s per attempt. The session column above records whole-session times, so its median (2:04.5, reported as 2.1 minutes) is longer than the per-attempt median: a session is one tester completing every task implemented in that increment.
 
 ## Attention — increment 1 and increment 4
 
