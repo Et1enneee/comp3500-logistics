@@ -1,0 +1,6 @@
+
+# presentation build artefacts (large, rebuilt on demand)
+docs/submission/video/
+docs/submission/presentation.mp4
+__pycache__/
+*.pyc

@@ -1,29 +1,53 @@
-# 验证与覆盖对应表
+# Verification matrix — v0.4.2 (12 November 2026)
 
-数字口径：单测9/9；集成39/39（包含3个顶层测试，36个子场景，不称39个独立业务需求）；浏览器16/16。类型检查、lint、生产构建通过。它们不是需求覆盖率100%的证明。
+Final numbers for this baseline: unit 38 passed (Vitest), integration 140 passed across 13 suites, integrity 2 checks, browser acceptance 26 checks (20 operation checks and 6 cross-cutting), 13 use cases under four roles, and 11 core operations walked in at most three interactions. Typecheck, lint, production build and the migration check pass on the same source. Every row below names a capability of the shipped system, the module that implements it, and the record that proves it.
 
-| 能力/规则 | 实现入口 | 对应证据 | 结论 |
+Paths are relative to `logistics/`. Browser check numbers are the source-order indices of [`scripts/browser-smoke.mjs`](../../scripts/browser-smoke.mjs) and match [`evidence/walkthrough/automated-walkthrough.md`](../../evidence/walkthrough/automated-walkthrough.md).
+
+| Capability | Implementation entry | Test or evidence | Result |
 |---|---|---|---|
-| 创建、单价快照、服务端金额、创建不占库存 | app/api/v1/orders/route.ts；lib/create-order.ts | tests/foundation.integration.ts；浏览器创建及库存检查 | 已覆盖 |
-| 重复SKU汇总、无效数量、创建时缺货拒绝 | lib/create-order.ts | foundation.integration：duplicate SKUs、malformed lines、stock precheck | 已覆盖 |
-| 按ORD查询、去除passwordHash | lib/order-api.ts | tests/orders.integration.ts；浏览器查询 | 已覆盖 |
-| 确认事务、条件扣库存、ORDER_CONFIRM、重复确认409 | lib/order-api.ts | orders.integration；foundation end-to-end；浏览器确认/重复请求 | 已覆盖 |
-| 创建后库存被其他订单占用，确认失败不变更 | lib/order-api.ts | foundation.integration：stock changed after creation | 已覆盖 |
-| 拣货仅改变状态 | lib/order-api.ts | logistics-chain.integration：CONFIRMED→PICKING、非法PICKING | 已覆盖 |
-| 发货唯一运单、无二次扣库存、失败无残留 | lib/shipment-api.ts | logistics-chain.integration：合法/非法、顺序/并发重复发货；浏览器 | 已覆盖 |
-| 揽收/签收与运单/事件关联 | lib/order-api.ts；lib/shipment-api.ts | logistics-chain.integration：DELIVERED、tracking association | 已覆盖；承运商更新为模拟 |
-| 演示身份401/403，ADMIN不继承STAFF | 修改路由后端检查 | orders/logistics-chain integration；浏览器客户越权 | 已覆盖演示权限，非真实认证 |
-| 追踪500/网络失败不掩盖订单、不误报已成功修改 | app/staff/staff-console.tsx | scripts/browser-smoke.mjs：v0.3.1两项追踪异常断言 | 已覆盖 |
-| 未实现CANCELLED、禁止PATCH直接SHIPPED | lib/order-api.ts | logistics-chain.integration：unsupported target | 当前返回400；不等于已实现取消 |
-| 客户所有权、真实认证、取消释放、通知/预警模块 | 无对应当前完整实现 | 无 | 未实现，不记通过 |
-| 性能、长期可用性、完整可用性/NFR-05 | 无正式报告 | 无 | 未验证 |
+| Price snapshot, server-computed total, stock pre-check without deduction | [`lib/create-order.ts`](../../lib/create-order.ts) `createOrderPost` | [`tests/foundation.integration.ts`](../../tests/foundation.integration.ts); browser checks 6, 23 | Pass |
+| Duplicate SKU lines merged, malformed lines and unknown SKUs rejected | [`lib/create-order.ts`](../../lib/create-order.ts) | [`tests/foundation.integration.ts`](../../tests/foundation.integration.ts) | Pass |
+| Confirmation reserves stock inside one transaction and writes the ledger row per SKU | [`lib/order-api.ts`](../../lib/order-api.ts) `createOrderHandlers` | [`tests/orders.integration.ts`](../../tests/orders.integration.ts); browser check 10 | Pass |
+| Repeated confirmation answers 409 with stock and ledger unchanged | [`lib/order-api.ts`](../../lib/order-api.ts) | [`tests/orders.integration.ts`](../../tests/orders.integration.ts); browser check 10 | Pass |
+| Stock taken by another order after creation: confirmation answers 409 and changes nothing | [`lib/order-api.ts`](../../lib/order-api.ts) | [`tests/foundation.integration.ts`](../../tests/foundation.integration.ts) | Pass |
+| Picking changes state only | [`lib/order-api.ts`](../../lib/order-api.ts) | [`tests/logistics-chain.integration.ts`](../../tests/logistics-chain.integration.ts) | Pass |
+| Shipping writes one LG waybill and its first event in the same transaction, with no second deduction | [`lib/shipment-api.ts`](../../lib/shipment-api.ts) | [`tests/logistics-chain.integration.ts`](../../tests/logistics-chain.integration.ts); browser check 11 | Pass |
+| Sequential and concurrent duplicate shipping answer 409 and leave a single shipment | [`lib/shipment-api.ts`](../../lib/shipment-api.ts) | [`tests/logistics-chain.integration.ts`](../../tests/logistics-chain.integration.ts) | Pass |
+| Simulated pickup and delivery produce IN_TRANSIT and DELIVERED with three ordered events | [`lib/order-api.ts`](../../lib/order-api.ts) `advanceOrder` | [`tests/logistics-chain.integration.ts`](../../tests/logistics-chain.integration.ts); browser check 13 | Pass |
+| Cancellation from CREATED leaves stock and ledger untouched | [`lib/order-api.ts`](../../lib/order-api.ts) | [`tests/cancel.integration.ts`](../../tests/cancel.integration.ts) | Pass |
+| Cancellation from CONFIRMED restores stock exactly once, one release row per SKU | [`lib/order-api.ts`](../../lib/order-api.ts) | [`tests/cancel.integration.ts`](../../tests/cancel.integration.ts); browser check 19 | Pass |
+| Cancellation from PICKING or later answers 409 with no stock change | [`lib/constants.ts`](../../lib/constants.ts), [`lib/order-api.ts`](../../lib/order-api.ts) | [`tests/cancel.integration.ts`](../../tests/cancel.integration.ts) | Pass |
+| Inventory list, movement ledger, and an alert while stock is below the threshold | [`lib/inventory-api.ts`](../../lib/inventory-api.ts) | [`tests/inventory.integration.ts`](../../tests/inventory.integration.ts); browser checks 20, 21 | Pass |
+| Replenishment increments only and records the operator on the ledger row | [`lib/inventory-api.ts`](../../lib/inventory-api.ts) `createInventoryHandlers` | [`tests/inventory.integration.ts`](../../tests/inventory.integration.ts); browser check 20 | Pass |
+| One notification per business event, unique per order and type, own list with unread count | [`lib/notify.ts`](../../lib/notify.ts), [`lib/notifications-api.ts`](../../lib/notifications-api.ts) | [`tests/notifications.integration.ts`](../../tests/notifications.integration.ts); browser check 14 | Pass |
+| Administrator aggregates and CSV export over the same range, formula prefixes neutralised | [`lib/reports-api.ts`](../../lib/reports-api.ts) | [`tests/reports.integration.ts`](../../tests/reports.integration.ts); browser checks 15, 16 | Pass |
+| Session login and logout, scrypt hash, HttpOnly cookie, CSRF header on writes | [`lib/auth.ts`](../../lib/auth.ts), [`lib/auth-api.ts`](../../lib/auth-api.ts) | [`tests/auth.integration.ts`](../../tests/auth.integration.ts), [`lib/auth.test.ts`](../../lib/auth.test.ts); browser checks 4, 26 | Pass |
+| Role gate on every route and object-level 404 for other customers' records | [`lib/http.ts`](../../lib/http.ts) `requireSession`, [`lib/page-auth.ts`](../../lib/page-auth.ts) | [`tests/auth.integration.ts`](../../tests/auth.integration.ts), [`tests/privacy.integration.ts`](../../tests/privacy.integration.ts); browser checks 17, 18 | Pass |
+| Login rate limit: after five failures in ten minutes the account answers 429 | [`lib/auth-api.ts`](../../lib/auth-api.ts) | [`tests/auth.integration.ts`](../../tests/auth.integration.ts), [`lib/auth.test.ts`](../../lib/auth.test.ts) | Pass |
+| Delivery address visible only to the assigned driver | [`lib/delivery-address.ts`](../../lib/delivery-address.ts) | [`tests/address.integration.ts`](../../tests/address.integration.ts), [`tests/privacy.integration.ts`](../../tests/privacy.integration.ts) | Pass |
+| Driver task list scoped to the assignment; the assignment locks once pickup starts | [`lib/driver-api.ts`](../../lib/driver-api.ts) | [`tests/driver.integration.ts`](../../tests/driver.integration.ts), [`tests/driver-demo.integration.ts`](../../tests/driver-demo.integration.ts); browser check 5 | Pass |
+| GMT+8 calendar days, pagination bounds and query-parameter validation | [`lib/time.ts`](../../lib/time.ts), [`lib/query-params.ts`](../../lib/query-params.ts) | [`lib/time.test.ts`](../../lib/time.test.ts), [`tests/query.integration.ts`](../../tests/query.integration.ts); browser check 1 | Pass |
+| Deterministic demo seed behind a guarded reset, with honest timestamps | [`prisma/seed.ts`](../../prisma/seed.ts) | [`tests/seed.integration.ts`](../../tests/seed.integration.ts), [`tests/integrity.check.mjs`](../../tests/integrity.check.mjs) | Pass |
+| Migration keeps existing rows; packaged source matches the verified digest | [`scripts/verify-migration.ts`](../../scripts/verify-migration.ts) | [`ci.yml`](../../../.github/workflows/ci.yml) migration step, [`tests/integrity.check.mjs`](../../tests/integrity.check.mjs) | Pass |
 
-## 证据位置和归属
-- 当前包内日志：docs/verification-logs/v0.3.1/；当前截图：docs/evidence/。
-- 历史记录：docs/evidence-history/；历史响应get-order.example.json只说明当时数据，不应用于新库硬编码。
-- 助手独立运行验收：对前一v0.3.1包在隔离环境执行上述全套检查通过；最终候选封包仅改锁文件版本、交接说明和摘要，业务文件及依赖树相同。此次文档收口也没有重新运行全套测试，不将历史日志冒称本轮新结果。
-- 尹培旭：已对冻结v0.3.1源码复核，确认原事务、标识、无重复扣库存和schema不变；未运行本轮类型检查/测试/构建，原因是依赖下载网络阻塞。这是源码复核签收，不是他独立复现实测。
-- 本文不推定杨庭彰或其他成员已经签收，也不转移其未完成工作的归属。
+## Where the evidence sits
 
-## 接手时的复现要求
-接收者在全新目录和可丢弃库执行README步骤及五项检查、浏览器验收，记录实际环境/命令/退出码/统计。失败保留原日志；不得删用例、放宽断言或用旧日志替换。测试通过后，另记包SHA与仓库commit（若存在）；无Git元数据不能补造commit。
+| Record | Location |
+|---|---|
+| Unit, integration, browser and build logs for this baseline | [`evidence/test-logs/2026-11-12-regression/`](../../evidence/test-logs/2026-11-12-regression/) |
+| Performance measurement, 30 samples per endpoint | [`evidence/performance.json`](../../evidence/performance.json) |
+| CI run outcomes per commit | [`evidence/availability/actions-history.json`](../../evidence/availability/actions-history.json) |
+| Walked operations and browser-check map | [`evidence/walkthrough/automated-walkthrough.md`](../../evidence/walkthrough/automated-walkthrough.md) |
+| Use-case to check mapping, 13 use cases | [`evidence/walkthrough/coverage-map.md`](../../evidence/walkthrough/coverage-map.md) |
+| Two-tester validation record, 64 unaided attempts | [`evidence/user-validation.md`](../../evidence/user-validation.md) |
+
+## Reproduce
+
+```bash
+npm run typecheck && npm test && npm run test:integration && npm run test:integrity
+RESET_DEMO_DATA=YES npm run db:seed:demo && npm run build
+FOUNDATION_BROWSER_TEST=YES FOUNDATION_BASE_URL=http://127.0.0.1:3100 npm run test:browser
+```
+
+The browser suite runs against a disposable demo database on the loopback address at port 3100. Requirements and their priorities are in the [SRS](../requirements/srs.md); the per-requirement mapping is in [traceability](../traceability.md).

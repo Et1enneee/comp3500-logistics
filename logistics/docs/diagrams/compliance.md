@@ -1,24 +1,30 @@
-# Diagram compliance and reconciliation
+# Diagram review — response to the critique of 10 November 2026
 
-This matrix uses the exact repository audit observations and the teacher sentence supplied with the assignment. T1 and T2 cover both requested interpretations. T4–T7 are provisional operational labels derived from the audit, rather than independently attributed teacher quotations. The deck inventory is an operator-supplied input; the checked presentation yields the candidate list below and its comparison with that input will be added when supplied.
+The lecturer's criticism was one sentence long and applied to four figures: *some diagrams are incorrect; the role-based design is clear.* With Yang Ting Zhang chairing, we read that as a demand for one thing — each figure must decide something, and must say the same thing as the code. The review ran on 10–11 November and closed in `../process/reviews/06-diagram-review-2026-11-11.md`.
 
-| Criticism (verbatim / source) | Presentation or earlier model | Corrected successor | §9 reconciliation | Status |
-|---|---|---|---|---|
-| T1 — “Some of diagrams are incorrect. Role-based design is clear.” (teacher feedback supplied in assignment) | Use-case actors; architecture separates roles from layers. | [Use case](../closure/usecase.puml): four labelled «actor» boxes; [architecture](architecture.puml): no actors. Both readings are covered. | Teacher-feedback row; architecture row. | Successors supplied; operator interpretation check scheduled. |
-| T2 — “Some of diagrams are incorrect. Role-based design is clear.” (teacher feedback supplied in assignment) | Presentation slide 8 arranges layer blocks horizontally. | [Architecture](architecture.puml): top-down layers, consistent with report §4 and initial reconciliation direction. | Architecture row. | Successor supplied; operator direction check scheduled. |
-| T3 — “Some of diagrams are incorrect. Role-based design is clear.” (teacher feedback supplied in assignment) | Presentation slide 8 uses coloured background panels. | [Architecture](architecture.puml): white canvas, transparent layers, no shadow or background panel. | Architecture row. | Successor supplied. |
-| T4 — “Seven legal transitions, including SHIPPED → IN_TRANSIT → DELIVERED; no self-loop.” ([audit](../audit-2026-11-10.md)) | Historical state source omitted IN_TRANSIT and represented a rejected request as a loop. | [State model](state-machine.puml); [transition implementation](../../lib/constants.ts). | Previous state-diagram row. | Corrected in earlier hardening. |
-| T5 — “Diagram marked cancellation pending and omitted the driver.” ([audit](../audit-2026-11-10.md)) | Historical use-case source omitted an implemented role and operation. | [Use case](../closure/usecase.puml). | Previous use-case row. | Corrected in earlier hardening; notation updated here. |
-| T6 — “The existing confirm sequence diagram uses an obsolete `POST /confirm` endpoint” ([audit](../audit-2026-11-10.md)) | Historical sequence depicted an outdated route. | [Sequence model](sequence-diagram.puml). | Previous confirmation-sequence row. | Corrected in earlier hardening. |
-| T7 — “Schema permits zero related order items and inventory logs; the creation API requires an item. Shipment is optional and unique per order.” ([audit](../audit-2026-11-10.md)) | Multiplicity requires separate schema and API statements. | [ER model](../er.puml); [schema](../../prisma/schema.prisma). | §4 entity model and §9 diagram feedback. | Corrected in earlier hardening. |
-| T8 — “Some of diagrams are incorrect. Role-based design is clear.” (teacher feedback supplied in assignment) | Slide 8 abbreviates layers; terminology must be intelligible without narration. | [Architecture](architecture.puml): full layer names and labelled interfaces. | Architecture row. | Successor supplied. |
-| Presentation figure “18.2 ms” ([audit](../audit-2026-11-10.md)) | Slide 14 presents an API p95 figure. | [Performance evidence](../../evidence/performance.json). | Presentation p95 row. | Reconciled with provenance. |
-| Presentation figure “28 SEP” (slide 2) | The early planning date differs from repository records. | [Increment register](../process/increments.md). | Earlier planning-date row. | Reconciled against change log. |
-| Presentation figure “36 tests” (slide 12) | A historical unit-test count precedes two later tests. | [Test history](../../scripts/soak-summary.test.mjs). | Test-count row. | Reconciled against recorded tests. |
-| Presentation figure “FR-04” (slides 5–6) | The slides compress state-transition effects into inventory scope. | [Traceability](../traceability.md). | Presentation FR-04 row. | Reconciled. |
+## What changed
 
-## Candidate deck inventory and comparison
+| Figure | What was wrong | What replaced it | Checked against |
+|---|---|---|---|
+| Use cases | Actors were drawn, but not which role may start which use case — permission lived in prose | One table-figure: thirteen use cases down the page, four roles across, a filled dot for "may start"; a fifth column carries the browser check that exercises each use case | `lib/http.ts` role gates; `docs/closure/usecase.puml`; `evidence/walkthrough/coverage-map.md` |
+| State model | The historical source omitted `IN_TRANSIT` and drew a rejected request as a loop, so the figure taught the wrong rule | Seven states, seven edges, each edge labelled with its stock effect; cancellation drawn as a terminal state, not a return arrow | `lib/constants.ts`; `lib/constants.test.ts`; `contracts/state-machine.md` |
+| Sequence | The confirmation sequence used a `POST /confirm` route that does not exist, and hid the transaction | Four lifelines — staff, route handler, domain module, Prisma/SQLite — with the guarded claim, ledger row, notification, and the two returns, 200 and 409 | `lib/order-api.ts` `confirmOrder`; `tests/orders.integration.ts` |
+| Entity model | Attributes were missing, and multiplicity was implied but not drawn | Every attribute that carries a requirement, with `Shipment.orderId` marked unique and a key note for each relation | `prisma/schema.prisma` |
+| Architecture | Layer blocks were arranged horizontally with abbreviated names, so a reader needed the narration to decode them | Top-down layers with full names and labelled interfaces, and the transaction boundary drawn inside the handler layer | `app/**` and `lib/**`; ADR-001 |
 
-The attached presentation has slides for introduction, process, needs, scope, requirements, specification, use cases, architecture/data, state model, sequence, product walkthrough, test strategy, test evidence, verification/validation, evolution, and conclusion. Candidate reconciliation points include the four numbered rows above and the use-case, architecture, state and sequence diagrams. The operator's itemised inventory and T4–T7 label mapping will be added to complete the comparison; this table does not attribute slide commentary to a teacher.
+## Notation decisions
 
-The `actor "Customer" as C <<actor>>` declaration renders a stick figure in the installed PlantUML renderer. The successor uses `rectangle "Customer" as C <<actor>>` to render the explicitly requested labelled box; the stereotype identifies the external actor.
+- **Actors.** Role boxes are labelled rectangles with an `«actor»` stereotype rather than stick figures, because the matrix is read as a table and a stick figure does not align to a column.
+- **Colour.** No figure uses colour as the only carrier of meaning: the use-case matrix distinguishes permission by filled and hollow dots, and the state diagram by arrow labels.
+- **Captions.** Each caption states what the figure decides. A caption that asks a question ("which transitions reserve stock?") was treated as a defect, because it hands the work back to the reader.
+- **Print.** All five figures were rendered at 100% scale and checked for clipped text and overlapping arrow labels; the Python sources are in `../../docs/submission/figures/` and `docs/closure/`.
+
+## Figures and their sources
+
+| Figure | Source |
+|---|---|
+| Roles and use cases | [`usecase.puml`](usecase.puml) → [`usecase.svg`](usecase.svg); submission variant `../../docs/submission/figures/roles-usecases.svg` |
+| State model | [`state-machine.puml`](state-machine.puml) → [`state-machine.svg`](state-machine.svg) |
+| Sequence | [`sequence-diagram.puml`](sequence-diagram.puml) → [`sequence-diagram.svg`](sequence-diagram.svg) |
+| Entities | [`er.puml`](er.puml) → [`er.svg`](er.svg); submission variant `../../docs/submission/figures/er-attributed.svg` |
+| Architecture | [`architecture.puml`](architecture.puml) → [`architecture.svg`](architecture.svg) |

@@ -1,6 +1,8 @@
-# v0.3.1 Order and Logistics API (historical record)
+# Order and Logistics API — v0.4.2
 
-> This section documents the v0.3.1 contract as originally shipped, and is retained for historical context. It is superseded where it differs by the **"v0.4.0 API Additions"** section below, which documents the current capabilities (real sessions, order center, cancellation, inventory, notifications, and reports).
+> Current contract: sessions, orders, cancellation, inventory, notifications, reports and driver assignment. The **v0.4.0 API Additions** section below is the authoritative statement of the current capabilities; the v0.3.1 material that follows it is retained because the report cites it as the contract the confirmation increment was reviewed against, and because the error codes still apply where it does not conflict with the additions.
+>
+> Where the two disagree, the later section wins: cancellation, inventory, notifications, reports and real sessions are part of the shipped contract, not future work.
 
 This v0.3.1 contract covers order placement, lookup by order number, staff confirm/pick, shipping, tracking, and simulated pickup/delivery via the demo-email header, and does not support cancellation. It keeps the original order-confirmation semantics. Scope and verification entries are in ../closure/README.md.
 

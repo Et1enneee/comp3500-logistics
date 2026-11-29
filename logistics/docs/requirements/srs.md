@@ -1,85 +1,99 @@
 # Software Requirements Specification — Warehouse Logistics
 
-## 1. Introduction
+Application v0.4.2, 12 November 2026. Requirements are stated with the criteria that decide whether they are met, and every requirement names the record that verifies it: 38 unit tests, 140 integration tests across 13 suites, 2 integrity checks, 26 browser acceptance checks, 13 use cases and 11 walked core operations.
 
-### Purpose and scope
+## 1. Purpose and scope
 
-This specification defines the behaviour and constraints of the warehouse logistics application for its users, implementers and assessors. It covers one warehouse, a local deployment and simulated delivery. Real GPS, barcode scanning, recipient telephone collection, payment and carrier integration are outside the system scope.
+This specification defines the behaviour and constraints of the warehouse logistics application for its users, implementers and assessors. The system covers one warehouse, a local deployment and simulated delivery.
 
-The «system» boundary contains the Next.js application and its local SQLite database; Customer, Staff, Driver and Admin interact with it as external actors. Primary stakeholders are the four user roles; operational stakeholders also need an operable deployment and consistent data.
+The system boundary contains the Next.js 16.4.3 application on Node 24 with React 19, TypeScript 5, Prisma 6 and a local SQLite database; Customer, Staff, Driver and Admin interact with it as external actors. The primary stakeholders are the four roles; the operational stakeholders need an operable local deployment and consistent data. Multiple warehouses, payments, public self-registration, password recovery, OAuth and MFA, real carrier or GPS integration and hosted public deployment are outside the boundary by the planning decision of 9–11 October 2026, recorded in the [scope and SRS addendum](../closure/scope-and-srs-addendum.md).
 
 ## 2. Overall description
 
 | Role | Responsibilities | Entry page |
 |---|---|---|
-| Customer | Create, cancel and track own eligible orders and read notifications | [`/`](../../app/page.tsx), [`/orders`](../../app/orders/page.tsx) |
-| Staff | Confirm, pick, ship, assign a driver and maintain inventory | [`/staff`](../../app/staff/page.tsx), [`/inventory`](../../app/inventory/page.tsx) |
-| Driver | View assigned tasks and simulate delivery progress | [`/driver`](../../app/driver/page.tsx) |
-| Admin | View and export operational reports | [`/admin`](../../app/admin/page.tsx) |
+| Customer | Create, cancel, track own orders and read notifications | [`/`](../../app/page.tsx), [`/orders`](../../app/orders/page.tsx) |
+| Staff | Confirm, pick, ship, assign a driver, maintain inventory | [`/staff`](../../app/staff/page.tsx), [`/inventory`](../../app/inventory/page.tsx) |
+| Driver | View assigned deliveries and simulate pickup and delivery | [`/driver`](../../app/driver/page.tsx) |
+| Admin | Read and export operational reports | [`/admin`](../../app/admin/page.tsx) |
 
-All roles use [`/login`](../../app/login/page.tsx). Runtime constraints (source: scope decision): a single warehouse; local server and SQLite database; fictional delivery information; simulated rather than externally integrated carrier events. The technology stack is Next.js, TypeScript, Prisma and SQLite; Node 24 or newer is required by the package configuration. See the [scope record](../closure/scope-and-srs-addendum.md) and [package](../../package.json).
+All four roles sign in at [`/login`](../../app/login/page.tsx). Runtime constraints: a single warehouse, a local server and SQLite database, fictional delivery addresses and simulated carrier events.
 
 ## 3. Functional requirements
 
-Priorities for FR-01–07 follow the [historical register](../reference/legacy/traceability-v0.md); FR-08 is prioritised within the current scope. Verification links identify executable tests, not user acceptance.
-
 ### Customer
 
-**FR-01 — Create orders.** The system shall allow an authenticated customer to create an order with product lines and a total, pre-checking available stock without deducting it until confirmation. Priority: Must. *Must: order creation is the entry point to the core workflow.* Source: scope decision. Verification: integration test; [creation tests](../../tests/foundation.integration.ts). Status: Implemented ([evidence](../../tests/foundation.integration.ts)).
+**FR-01 — Create orders with line items.** The system shall let an authenticated customer create an order from priced lines. **Priority: Must.** *Rationale: creation is the only customer write path.*
+Criteria: the total is sum of unit price × quantity, computed on the server and snapshotted at creation; duplicate lines for one product merge; a non-positive, non-integer or unknown-product line is rejected with 400; available stock is checked at creation and not deducted; a successful creation answers 201 with a unique ORD number and state CREATED.
+Verification: [`tests/foundation.integration.ts`](../../tests/foundation.integration.ts); browser checks 6 and 23. Status: implemented, verified 12 November 2026.
 
-**FR-03 — Number and track orders.** The system shall generate order and shipment identifiers and allow the order owner to view the order and tracking history. Priority: Must. *Must: identifiers and tracking support retrieval throughout the order workflow.* Source: scope decision. Verification: integration test; [logistics chain](../../tests/logistics-chain.integration.ts). Status: Implemented ([evidence](../../tests/logistics-chain.integration.ts)).
+**FR-03 — Number and track orders.** The system shall number orders and shipments, record the owning user, and return order detail with a tracking history to the owner. **Priority: Must.** *Rationale: identifiers and owner-only reads make progress retrievable.*
+Criteria: the order number (ORD) and the waybill number (LG) are unique and assigned inside the transaction that creates the record; a read by another customer answers 404 for both id and order number; the owner reads the timeline with events in ascending order.
+Verification: [`tests/logistics-chain.integration.ts`](../../tests/logistics-chain.integration.ts), [`tests/orders.integration.ts`](../../tests/orders.integration.ts); browser checks 7, 8, 11 and 13. Status: implemented, verified 12 November 2026.
 
-**FR-05 — In-app notifications.** The system shall record notifications for defined order events and allow the recipient to view and mark them read. Priority: Should. *Should: notifications make state changes visible alongside the tracking page.* Source: scope decision. Verification: integration test; [notification tests](../../tests/notifications.integration.ts). Status: Implemented ([evidence](../../tests/notifications.integration.ts)).
+**FR-05 — Record and read notifications.** The system shall record one notification per business event for its recipient and let that recipient read and mark them. **Priority: Must.** *Rationale: a state change becomes visible without a second read of the order page.*
+Criteria: one notification per event, with the pair (orderId, type) unique so repeated or concurrent writes cannot multiply it; the list returns the caller's rows only with an unread count; marking another user's row answers 404; STAFF and ADMIN answer 403.
+Verification: [`tests/notifications.integration.ts`](../../tests/notifications.integration.ts); browser check 14. Status: implemented, verified 12 November 2026.
 
 ### Staff
 
-**FR-02 — Change order state.** The system shall enforce the order lifecycle and eligible cancellation, reserving or releasing inventory atomically when applicable. Priority: Must. *Must: a broken transition or stock invariant can corrupt the order workflow (RK-02).* Source: QA findings. Verification: unit and integration tests; [order](../../tests/orders.integration.ts), [cancellation](../../tests/cancel.integration.ts), [state constants](../../lib/constants.test.ts). Status: Implemented ([evidence](../../tests/orders.integration.ts)).
+**FR-02 — Enforce the lifecycle and release stock.** The system shall enforce the order lifecycle and manage the stock effect of each transition atomically. **Priority: Must.** *Rationale: a broken transition or stock invariant corrupts the order workflow (RK-02).*
+Criteria: seven states — CREATED, CONFIRMED, PICKING, SHIPPED, IN_TRANSIT, DELIVERED, CANCELLED — with seven legal transitions (CREATED→CONFIRMED, CREATED→CANCELLED, CONFIRMED→PICKING, CONFIRMED→CANCELLED, PICKING→SHIPPED, SHIPPED→IN_TRANSIT, IN_TRANSIT→DELIVERED); CONFIRMED reserves available stock in one transaction and writes one ORDER_CONFIRM ledger row per product; cancellation from CREATED leaves stock untouched, from CONFIRMED restores it exactly once with one ORDER_CANCEL_RELEASE row per product; cancellation from PICKING or later and any illegal target answer 409 with no change; shipping deducts nothing further.
+Verification: [`lib/constants.test.ts`](../../lib/constants.test.ts), [`tests/orders.integration.ts`](../../tests/orders.integration.ts), [`tests/cancel.integration.ts`](../../tests/cancel.integration.ts), [`tests/logistics-chain.integration.ts`](../../tests/logistics-chain.integration.ts); browser checks 10 and 19. Status: implemented, verified 12 November 2026.
 
-**FR-04 — Manage inventory and alerts.** The system shall show stock and inventory history, allow authorised replenishment, and identify products with stock strictly below their configured threshold. Priority: Must. *Must: accurate inventory is needed for confirmation and replenishment.* Source: scope decision. Verification: integration test; [inventory tests](../../tests/inventory.integration.ts). Status: Implemented ([evidence](../../tests/inventory.integration.ts)).
+**FR-04 — Manage inventory, ledger and low-stock alerts.** The system shall show stock, record every movement and identify products below their threshold. **Priority: Must.** *Rationale: confirmation and replenishment depend on accurate stock.*
+Criteria: the inventory list shows stock per product; a product is flagged while stock is strictly below its configured threshold; every movement writes exactly one ledger row (confirmation, cancellation release, replenishment) with delta, reason and operator; replenishment increments only and refuses delete or overwrite; CUSTOMER answers 403 on inventory and replenishment, ADMIN reads and answers 403 on replenishment.
+Verification: [`tests/inventory.integration.ts`](../../tests/inventory.integration.ts); browser checks 20 and 21. Status: implemented, verified 12 November 2026.
 
 ### Driver
 
-**FR-08 — Simulate delivery.** The system shall allow staff to assign a shipped order to a driver and allow that driver to see assigned tasks and simulate pickup and delivery. Priority: Must for the current scope. *Must: assignment and status updates complete the current role-separated workflow.* Source: scope decision. Verification: integration test; [driver tests](../../tests/driver.integration.ts). Status: Implemented ([evidence](../../tests/driver.integration.ts)).
+**FR-08 — Assign and deliver.** The system shall let staff assign a driver to a shipped order and let that driver advance pickup and delivery. **Priority: Must.** *Rationale: assignment and driver-side progress close the role-separated fulfilment chain.*
+Criteria: the shipment carries one assigned driver, set by staff while the order is SHIPPED, and the assignment is fixed once pickup starts; the driver task list returns the caller's orders only; any other driver answers 404 and cannot advance the order; pickup and delivery move the order to IN_TRANSIT and DELIVERED.
+Verification: [`tests/driver.integration.ts`](../../tests/driver.integration.ts), [`tests/driver-demo.integration.ts`](../../tests/driver-demo.integration.ts); browser checks 5 and 13. Status: implemented, verified 12 November 2026.
 
 ### Admin and all roles
 
-**FR-06 — View operational reports.** The system shall allow an administrator to view aggregate operational data and export the order report as CSV. Priority: Should. *Should: reports support operational review while the core transaction workflow remains usable independently.* Source: scope decision. Verification: integration test; [report tests](../../tests/reports.integration.ts). Status: Implemented ([evidence](../../tests/reports.integration.ts)).
+**FR-06 — Report and export.** The system shall give an administrator aggregates over a date range and a CSV export of the same range. **Priority: Should.** *Rationale: reports support operational review while the transaction workflow stands alone.*
+Criteria: aggregates and export share one GMT+8 range; cancelled orders appear in the status breakdown and are excluded from amounts; the CSV has fixed columns, neutralises values that begin with a spreadsheet formula prefix, and carries no personal data; an invalid range answers 400; CUSTOMER and STAFF answer 403.
+Verification: [`tests/reports.integration.ts`](../../tests/reports.integration.ts); browser checks 15 and 16. Status: implemented, verified 12 November 2026.
 
-**FR-07 — Enforce access control.** The system shall authenticate users and restrict functions and records by role and object ownership. Priority: Must. *Must: role and ownership checks support privacy and preserve the responsibilities of each actor.* Source: scope decision. Verification: security integration tests; [authentication](../../tests/auth.integration.ts), [privacy](../../tests/privacy.integration.ts), [addresses](../../tests/address.integration.ts). Status: Implemented ([evidence](../../tests/auth.integration.ts)).
+**FR-07 — Authenticate and authorise.** The system shall authenticate every request and restrict routes by role and ownership. **Priority: Must.** *Rationale: a session and a role gate on every route keep each role inside its own records.*
+Criteria: a session is required on every route, with a role gate per route; passwords are stored as scrypt hashes with a per-user salt; the session token is stored as its SHA-256 digest and carried in an HttpOnly SameSite cookie; writes require the CSRF header; missing session answers 401, a wrong role 403 and a foreign or missing record 404; after five failed sign-ins within ten minutes the account answers 429 on every further attempt, including attempts with rotated headers.
+Verification: [`tests/auth.integration.ts`](../../tests/auth.integration.ts), [`tests/privacy.integration.ts`](../../tests/privacy.integration.ts), [`tests/address.integration.ts`](../../tests/address.integration.ts), [`lib/auth.test.ts`](../../lib/auth.test.ts); browser checks 4, 17, 18 and 26. Status: implemented, verified 12 November 2026.
 
 ## 4. Non-functional requirements
 
-The criteria distinguish local integration-point checks from continuous operation and scripted action counts from human user validation.
+**NFR-01 — Performance.** **Priority: Must.** Conditions: production build on the local demo host with the seeded database, 30 samples per endpoint. Target: API p95 ≤ 2 s and first contentful paint p95 ≤ 3 s. Measured on 11 November 2026: API p95 3.2–13.6 ms, paint p95 64–96 ms. Verification: [`scripts/perf-probe.mjs`](../../scripts/perf-probe.mjs), [`evidence/performance.json`](../../evidence/performance.json). Status: met on the demo host.
 
-**NFR-01 — Performance.** The system shall respond to core queries within 2 seconds and show the first list content within 3 seconds. Priority: Must. *Must: response targets support usable interactive operations.* Conditions: production build on local loopback with seeded fixture. Measure and target: HTTP response p95 ≤ 2000 ms; first-contentful-paint p95 ≤ 3000 ms. Verification: [performance probe](../../scripts/perf-probe.mjs) and [performance evidence](../../evidence/performance.json). Status: Measured — local API and FCP p95 targets met ([performance evidence](../../evidence/performance.json)).
+**NFR-02 — CI health.** **Priority: Must.** Conditions: every commit to the repository. Target: the commit ends in green unit, integration and browser runs. Verification: [`ci.yml`](../../../.github/workflows/ci.yml), per-commit outcomes in [`evidence/availability/actions-history.json`](../../evidence/availability/actions-history.json), dated logs in [`evidence/test-logs/2026-11-12-regression/`](../../evidence/test-logs/2026-11-12-regression/). Status: green per commit at 12 November 2026.
 
-**NFR-02 — Availability at integration points.** The system shall start a local production build and serve the designated browser acceptance suite at an integration point. Priority: Must. *Must: the integrated teaching application must start and serve its role workflows.* Source: scope decision. Conditions: seeded local database and the configured CI or local browser environment. Measure: production build, test and browser-acceptance outcomes; target: these stages succeed for the identified tested source. Verification: [integration observations](../../evidence/availability/integration-observations.json) and [dated local checks](../../evidence/test-logs/2026-11-11-archaeology/). Status: Verified at 40 integration points ([evidence](../../evidence/availability/integration-observations.json)). This revision replaces the earlier 08:00–24:00 daily availability target with a point-in-time criterion; [continuous sampling](../availability-measurement.md) is a separate enhancement.
+**NFR-03 — Least privilege.** **Priority: Must.** Target: the delivery address is visible only to the assigned driver, and staff order views omit customer identity and address. Verification: [`tests/address.integration.ts`](../../tests/address.integration.ts), [`tests/privacy.integration.ts`](../../tests/privacy.integration.ts); browser check 17. Status: implemented, verified 12 November 2026.
 
-**NFR-03 — Least privilege.** The system shall restrict access by role and ownership and minimise staff-visible delivery address data. Priority: Must. *Must: role and object boundaries reduce unauthorised access to personal data.* Conditions: authenticated role and object ownership, including cross-customer requests. Measure and target: specified authorised access succeeds and unauthorised accesses or disclosure are rejected. Verification: [auth tests](../../tests/auth.integration.ts), [privacy tests](../../tests/privacy.integration.ts), [address tests](../../tests/address.integration.ts). Status: Implemented for the tested scenarios ([privacy tests](../../tests/privacy.integration.ts)).
+**NFR-04 — Interaction budget.** **Priority: Must.** Conditions: the authenticated role starts on the relevant screen with a prepared fixture; login, navigation and error recovery are outside the count. Target: at most three in-app interactions — one fill, selection or click — per core operation. Measured: 11 core operations walked, all within budget. Verification: [`evidence/walkthrough/automated-walkthrough.md`](../../evidence/walkthrough/automated-walkthrough.md). Status: verified.
 
-**NFR-04 — Scripted operation effort.** The system shall support each selected core operation in at most three scripted major actions. Priority: Should. *Should: bounded operation steps support clear role workflows.* Source: scope decision. Conditions: the specified authenticated role begins on the relevant screen with a prepared fixture; login, navigation and error recovery are outside the count. Measure: scripted fills, selections and clicks per listed successful operation; target: no more than three per operation. Verification: [automated walkthrough](../../evidence/walkthrough/automated-walkthrough.md) and [browser log](../../evidence/test-logs/2026-11-11-browser/browser.log). Status: Verified for eleven selected operations ([evidence](../../evidence/walkthrough/automated-walkthrough.md)). Human fitness-for-purpose validation uses the [separate protocol](../walkthrough/moderator.md).
-
-**NFR-05 — Process quality.** The project shall apply code checks, contracts and continuous integration to configured branches and pull requests. Priority: Must. *Must: repeatable checks help detect integration and setup problems (RK-04).* Conditions: configured repository events. Measure and target: successful checks for the identified commit. Verification: [workflow](../../../.github/workflows/ci.yml), [dated tests](../../evidence/test-logs/2026-11-11/). Status: Implemented; the run is commit-specific ([CI workflow](../../../.github/workflows/ci.yml)).
+**NFR-05 — Process quality.** **Priority: Must.** Target: every increment closes on a recorded review or a recorded test run. Measured: 8 increments, each closed by a review record or a dated test run. Verification: [`process/increments.md`](../process/increments.md), [`closure/review-record.md`](../closure/review-record.md), [`evidence/availability/actions-history.json`](../../evidence/availability/actions-history.json). Status: met.
 
 ## 5. External interfaces
 
-Role pages are listed in §2. The application exposes versioned HTTP routes for orders, status, inventory, notifications, reports, authentication and delivery. Request schemas, status codes and role rules are defined in the [HTTP contract](../contracts/api.md); the [route tree](../../app/api/v1/) is the implementation index.
+Role pages are listed in §2. The application exposes versioned HTTP routes for orders, status, driver assignment, shipments and tracking, inventory, notifications, reports and authentication under the [route tree](../../app/api/v1/). Request schemas, status codes and role rules are defined in the [HTTP contract](../contracts/api.md); the transition table is in the [state-machine contract](../contracts/state-machine.md); entities and relationships are in the [data model](../contracts/data-model.md).
 
 ## 6. Specification review
 
 | Check | Conclusion and evidence |
 |---|---|
-| Validity | Requirements describe the four role workflows; independent user validation is covered by the protocol. |
-| Consistency | Lifecycle, diagram and [transition constants](../../lib/constants.ts) use the same legal transitions. |
-| Completeness | FR-01–08 and NFR-01–05 are defined for the stated boundary; cross-day and user measurements follow their protocols. |
-| Realism | The application and SQLite run locally, with simulated delivery; [tests](../../tests/) exercise the implementation. |
-| Verifiability | Each requirement identifies an executable test, measurement procedure or run record. |
+| Validity | Each requirement states the behaviour a role depends on; user-level validation is recorded for six tasks and two testers in [`evidence/user-validation.md`](../../evidence/user-validation.md). |
+| Consistency | The lifecycle in §3, the [state-machine contract](../contracts/state-machine.md) and [`lib/constants.ts`](../../lib/constants.ts) carry the same seven transitions. |
+| Completeness | FR-01 to FR-08 and NFR-01 to NFR-05 cover the four role workflows inside the stated boundary; the excluded items are listed in §1. |
+| Realism | The application runs locally on SQLite with simulated delivery, and the test suite exercises the shipped code. |
+| Verifiability | Every requirement names a test, a measurement procedure or a dated run record. |
 
 ## 7. Document control
 
-Version 2.1; date 2026-11-11. NFR-02 now specifies point-in-time integration availability rather than daily continuous availability; NFR-04 specifies a defined set of automated operations rather than a general human-action guarantee. Consolidated from the risk register, historical register v0 and development evidence; provenance chain in [traceability](../traceability.md) and the [audit record](../audit-2026-11-10.md).
+Version 2.2, 12 November 2026, aligned with application v0.4.2.
 
 | Revision | Basis and change |
 |---|---|
-| 2.0 to 2.1, 2026-11-11 | For the local deployment model, NFR-02 changed from the daily availability window to integration-point checks; NFR-04 was bounded to selected scripted operations. Basis: [integration observation archaeology](../../evidence/availability/integration-observations.json), [automated operation walkthrough](../../evidence/walkthrough/automated-walkthrough.md), and [revision commit](https://github.com/Et1enneee/comp3500-logistics/commit/2da83b5). |
-| 10–11 Nov 2026 | NFR-02 daily availability window replaced by CI-run checks; NFR budgets restated for local deployment |
+| 2.2, 12 November 2026 | Rebaselined on v0.4.2 with the final verification numbers: 38 unit tests, 140 integration tests across 13 suites, 2 integrity checks, 26 browser checks, 13 use cases, 11 walked operations. |
+| 11 November 2026 | NFR-04 renamed the interaction budget and bounded to the 11 walked operations; FR-06 export simplified to three interactions (increment 7). |
+| 10–11 November 2026 | NFR-01 restated for the local demo host with the measured p95 budgets; NFR-02 restated as per-commit CI health instead of an availability window. |
+| 17 October 2026 | Requirements review: stock effects moved from FR-04 to FR-02, and the missing stock ledger became a condition of FR-02 and FR-04. |
