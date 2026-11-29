@@ -4,28 +4,26 @@ Operator only: print `report.pdf` at 100% scale and mark each line after inspect
 
 ## Page anchors
 
-- [ ] P01 — Scope and seven-increment Table A are present.
-- [ ] P02 — Eight functional requirements and Table B risk coverage are present.
-- [ ] P03 — Figure 1 connects roles to use cases.
-- [ ] P04 — Figure 2 shows order states and transitions.
-- [ ] P05 — Figures 3 and 4 show entity relationships and the confirmation sequence.
-- [ ] P06 — Figure 5 and the design-to-implementation table are present.
-- [ ] P07 — Verification, validation, feedback and the evidence baseline are present.
+- [ ] P01 — Page 1 opens with the repository URL, then scope, Table A and Table B.
+- [ ] P02 — Four NFRs and the role/use-case matrix (Figure 1) are on page 2.
+- [ ] P03 — The order lifecycle (Figure 2) is complete on one page.
+- [ ] P04 — The entity model (Figure 3) keeps every attribute legible at 100%.
+- [ ] P05 — The confirmation sequence (Figure 4), §5, §6 and §7 follow.
+- [ ] P06 — §8, Table C, §9 and §10 close the report.
 
 ## Each figure
 
 For each line, check its caption is complete, no content is clipped, all text is readable at 100%, arrow labels do not overlap lines, and colour is not the sole carrier of meaning. Where no arrows or colours are used, mark those checks not applicable.
 
-- [ ] F01 — Use cases: all checks above.
-- [ ] F02 — Order lifecycle: all checks above.
-- [ ] F03 — Entity relationships: all checks above.
-- [ ] F04 — Confirmation sequence: all checks above.
-- [ ] F05 — Layered architecture: all checks above.
+- [ ] F01 — Role/use-case matrix: dots and hollow circles both visible in print; check column aligned.
+- [ ] F02 — Order lifecycle: every edge label sits clear of the line; CANCELLED reachable from CREATED and CONFIRMED only.
+- [ ] F03 — Entities: every attribute line readable; no box clipped at the right margin.
+- [ ] F04 — Confirmation sequence: alt-fragment labels and the 200/409 returns are legible.
 
 ## Hover samples
 
-- [ ] L01 — Page 1, “issue #15”: repository issue 15.
-- [ ] L02 — Page 2, FR-01 “Test”: `logistics/tests/foundation.integration.ts`.
-- [ ] L03 — Page 3, Figure 1 “Source”: `logistics/docs/closure/usecase.puml`.
-- [ ] L04 — Page 6, “driver-api.ts:44–51”: `logistics/lib/driver-api.ts`, lines 44–51.
-- [ ] L05 — Page 7, “measurement”: `logistics/evidence/performance.json`.
+- [ ] L01 — Page 1, first line: the repository URL.
+- [ ] L02 — Page 1, “README”: repository README.
+- [ ] L03 — Page 2, “measured”: `logistics/evidence/performance.json`.
+- [ ] L04 — Page 5, “logs”: `logistics/evidence/test-logs/2026-11-12-regression/integration.log`.
+- [ ] L05 — Page 5, “walkthrough”: `logistics/evidence/walkthrough/automated-walkthrough.md`.

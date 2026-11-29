@@ -85,9 +85,30 @@ with TemporaryDirectory() as td:
       suffix=url.split('/main/',1)[1]
       svg=root/suffix; png=Path(td)/(svg.stem+'.png')
       raw=Path(td)/(svg.stem+'-raw.png')
-      subprocess.run(['node',str(root/'docs/submission/render-svg.cjs'),str(svg),str(raw)],check=True)
-      subprocess.run(['magick',str(raw),'-background','white','-alpha','remove','-colorspace','gray','-threshold','80%','-type','bilevel',str(png)],check=True)
-      im=Image(str(png)); maxw=A4[0]-90; maxh=570 if 'state-machine' in suffix else (610 if 'usecase' in suffix else (400 if 'sequence-diagram' in suffix else (350 if 'architecture' in suffix else 230)))
+      try:
+        subprocess.run(['node',str(root/'docs/submission/render-svg.cjs'),str(svg),str(raw)],check=True,
+                       stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+      except (subprocess.CalledProcessError,FileNotFoundError):
+        # Fallback: rasterise the checked-in SVG with headless Chrome when the
+        # Playwright-based renderer is unavailable on this machine.
+        head=re.search(r'<svg[^>]*>',svg.read_text(encoding='utf-8')).group(0)
+        mw=re.search(r'\swidth="([\d.]+)(?:px)?"',head)
+        mh=re.search(r'\sheight="([\d.]+)(?:px)?"',head)
+        iw=int(float(mw.group(1))) if mw else 900
+        ih=int(float(mh.group(1))) if mh else 600
+        chrome='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+        subprocess.run([chrome,'--headless=new','--disable-gpu','--hide-scrollbars',
+                        '--force-device-scale-factor=2','--screenshot=%s'%raw,
+                        '--window-size=%d,%d'%(iw,ih),
+                        'file://%s'%svg],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+      subprocess.run(['magick',str(raw),'-background','white','-alpha','remove','-colorspace','gray',str(png)],check=True)
+      if 'state-machine' in suffix: maxh=400
+      elif 'roles-usecases' in suffix: maxh=340
+      elif 'er-attributed' in suffix: maxh=380
+      elif 'sequence-diagram' in suffix: maxh=350
+      elif 'architecture' in suffix: maxh=300
+      else: maxh=230
+      im=Image(str(png)); maxw=A4[0]-90
       scale=min(maxw/im.imageWidth,maxh/im.imageHeight)
       im.drawWidth=im.imageWidth*scale;im.drawHeight=im.imageHeight*scale; im.hAlign='CENTER';story.append(im);i+=1;continue
     j=i

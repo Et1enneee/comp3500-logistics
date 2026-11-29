@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="500" viewBox="0 0 660 500" font-family="Helvetica, Arial, sans-serif">
+<rect width="660" height="500" fill="#ffffff"/>
+<text x="20" y="32" font-size="18" font-weight="bold" fill="#1d2935">Entities and the attributes that carry the requirements</text>
+<text x="20" y="54" font-size="12" fill="#5b6670">PK/FK as in prisma/schema.prisma; one shipment per order is a unique constraint.</text>
+<rect x="18" y="84" width="196" height="124" rx="3" fill="#ffffff" stroke="#9fb3c0"/>
+<rect x="18" y="84" width="196" height="24" rx="3" fill="#edf4f8"/>
+<text x="27" y="101" font-size="12.5" font-weight="bold" fill="#234357">User</text>
+<text x="28" y="125" font-size="10.6" fill="#333c42">id PK</text>
+<text x="28" y="140" font-size="10.6" fill="#333c42">email</text>
+<text x="28" y="155" font-size="10.6" fill="#333c42">passwordHash</text>
+<text x="28" y="170" font-size="10.6" fill="#333c42">role</text>
+<text x="28" y="185" font-size="10.6" fill="#333c42">createdAt</text>
+<rect x="230" y="84" width="196" height="124" rx="3" fill="#ffffff" stroke="#9fb3c0"/>
+<rect x="230" y="84" width="196" height="24" rx="3" fill="#edf4f8"/>
+<text x="239" y="101" font-size="12.5" font-weight="bold" fill="#234357">Order</text>
+<text x="240" y="125" font-size="10.6" fill="#333c42">id PK</text>
+<text x="240" y="140" font-size="10.6" fill="#333c42">orderNumber</text>
+<text x="240" y="155" font-size="10.6" fill="#333c42">customerId FK</text>
+<text x="240" y="170" font-size="10.6" fill="#333c42">deliveryAddress</text>
+<text x="240" y="185" font-size="10.6" fill="#333c42">status</text>
+<text x="240" y="200" font-size="10.6" fill="#333c42">totalCents</text>
+<rect x="442" y="84" width="196" height="124" rx="3" fill="#ffffff" stroke="#9fb3c0"/>
+<rect x="442" y="84" width="196" height="24" rx="3" fill="#edf4f8"/>
+<text x="451" y="101" font-size="12.5" font-weight="bold" fill="#234357">OrderItem</text>
+<text x="452" y="125" font-size="10.6" fill="#333c42">id PK</text>
+<text x="452" y="140" font-size="10.6" fill="#333c42">orderId FK</text>
+<text x="452" y="155" font-size="10.6" fill="#333c42">productId FK</text>
+<text x="452" y="170" font-size="10.6" fill="#333c42">quantity</text>
+<text x="452" y="185" font-size="10.6" fill="#333c42">unitPriceCents</text>
+<rect x="18" y="224" width="196" height="124" rx="3" fill="#ffffff" stroke="#9fb3c0"/>
+<rect x="18" y="224" width="196" height="24" rx="3" fill="#edf4f8"/>
+<text x="27" y="241" font-size="12.5" font-weight="bold" fill="#234357">Product</text>
+<text x="28" y="265" font-size="10.6" fill="#333c42">id PK</text>
+<text x="28" y="280" font-size="10.6" fill="#333c42">sku</text>
+<text x="28" y="295" font-size="10.6" fill="#333c42">priceCents</text>
+<text x="28" y="310" font-size="10.6" fill="#333c42">stock</text>
+<text x="28" y="325" font-size="10.6" fill="#333c42">lowStockThreshold</text>
+<rect x="230" y="224" width="196" height="124" rx="3" fill="#ffffff" stroke="#9fb3c0"/>
+<rect x="230" y="224" width="196" height="24" rx="3" fill="#edf4f8"/>
+<text x="239" y="241" font-size="12.5" font-weight="bold" fill="#234357">Shipment</text>
+<text x="240" y="265" font-size="10.6" fill="#333c42">id PK</text>
+<text x="240" y="280" font-size="10.6" fill="#333c42">orderId FK unique</text>
+<text x="240" y="295" font-size="10.6" fill="#333c42">trackingNumber</text>
+<text x="240" y="310" font-size="10.6" fill="#333c42">carrier</text>
+<text x="240" y="325" font-size="10.6" fill="#333c42">driverId FK</text>
+<rect x="442" y="224" width="196" height="124" rx="3" fill="#ffffff" stroke="#9fb3c0"/>
+<rect x="442" y="224" width="196" height="24" rx="3" fill="#edf4f8"/>
+<text x="451" y="241" font-size="12.5" font-weight="bold" fill="#234357">TrackingEvent</text>
+<text x="452" y="265" font-size="10.6" fill="#333c42">id PK</text>
+<text x="452" y="280" font-size="10.6" fill="#333c42">shipmentId FK</text>
+<text x="452" y="295" font-size="10.6" fill="#333c42">at</text>
+<text x="452" y="310" font-size="10.6" fill="#333c42">location</text>
+<text x="452" y="325" font-size="10.6" fill="#333c42">description</text>
+<rect x="18" y="364" width="196" height="124" rx="3" fill="#ffffff" stroke="#9fb3c0"/>
+<rect x="18" y="364" width="196" height="24" rx="3" fill="#edf4f8"/>
+<text x="27" y="381" font-size="12.5" font-weight="bold" fill="#234357">InventoryLog</text>
+<text x="28" y="405" font-size="10.6" fill="#333c42">id PK</text>
+<text x="28" y="420" font-size="10.6" fill="#333c42">productId FK</text>
+<text x="28" y="435" font-size="10.6" fill="#333c42">delta</text>
+<text x="28" y="450" font-size="10.6" fill="#333c42">reason</text>
+<text x="28" y="465" font-size="10.6" fill="#333c42">orderId FK</text>
+<text x="28" y="480" font-size="10.6" fill="#333c42">actorId FK</text>
+<rect x="230" y="364" width="196" height="124" rx="3" fill="#ffffff" stroke="#9fb3c0"/>
+<rect x="230" y="364" width="196" height="24" rx="3" fill="#edf4f8"/>
+<text x="239" y="381" font-size="12.5" font-weight="bold" fill="#234357">Notification</text>
+<text x="240" y="405" font-size="10.6" fill="#333c42">id PK</text>
+<text x="240" y="420" font-size="10.6" fill="#333c42">userId FK</text>
+<text x="240" y="435" font-size="10.6" fill="#333c42">orderId FK</text>
+<text x="240" y="450" font-size="10.6" fill="#333c42">type</text>
+<text x="240" y="465" font-size="10.6" fill="#333c42">read</text>
+<text x="240" y="480" font-size="10.6" fill="#333c42">createdAt</text>
+</svg>

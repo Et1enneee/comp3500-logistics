@@ -13,7 +13,7 @@ set -eu
 PANDOC=${PANDOC:-pandoc}
 REPORT=docs/submission/report.md
 LIMIT=1000
-CAPTIONS=5
+CAPTIONS=4
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620" font-family="Helvetica, Arial, sans-serif">
+<rect width="900" height="620" fill="#ffffff"/>
+<text x="24" y="34" font-size="19" font-weight="bold" fill="#1d2935">Who may perform which use case</text>
+<text x="24" y="56" font-size="12.5" fill="#5b6670">Thirteen use cases, four roles, and the browser check that exercises each (Figure 1).</text>
+<rect x="24" y="70" width="772" height="26" fill="#edf4f8"/>
+<text x="32" y="88" font-size="12" font-weight="bold" fill="#234357">Use case</text>
+<text x="350.0" y="88" font-size="12" font-weight="bold" text-anchor="middle" fill="#234357">Customer</text>
+<text x="450.0" y="88" font-size="12" font-weight="bold" text-anchor="middle" fill="#234357">Staff</text>
+<text x="550.0" y="88" font-size="12" font-weight="bold" text-anchor="middle" fill="#234357">Driver</text>
+<text x="650.0" y="88" font-size="12" font-weight="bold" text-anchor="middle" fill="#234357">Admin</text>
+<text x="752" y="88" font-size="12" font-weight="bold" text-anchor="middle" fill="#234357">Check</text>
+<rect x="24" y="96" width="772" height="34" fill="#f7fafc"/>
+<text x="32" y="118" font-size="12.5" fill="#262c30">Sign in</text>
+<circle cx="350.0" cy="113" r="5.2" fill="#175989"/>
+<circle cx="450.0" cy="113" r="5.2" fill="#175989"/>
+<circle cx="550.0" cy="113" r="5.2" fill="#175989"/>
+<circle cx="650.0" cy="113" r="5.2" fill="#175989"/>
+<text x="752" y="118" font-size="11.5" text-anchor="middle" fill="#5b6670">4 (2, 18, 26)</text>
+<text x="32" y="152" font-size="12.5" fill="#262c30">Create order</text>
+<circle cx="350.0" cy="147" r="5.2" fill="#175989"/>
+<circle cx="450.0" cy="147" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="550.0" cy="147" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="650.0" cy="147" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<text x="752" y="152" font-size="11.5" text-anchor="middle" fill="#5b6670">6, 23</text>
+<rect x="24" y="164" width="772" height="34" fill="#f7fafc"/>
+<text x="32" y="186" font-size="12.5" fill="#262c30">Track order</text>
+<circle cx="350.0" cy="181" r="5.2" fill="#175989"/>
+<circle cx="450.0" cy="181" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="550.0" cy="181" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="650.0" cy="181" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<text x="752" y="186" font-size="11.5" text-anchor="middle" fill="#5b6670">7, 13</text>
+<text x="32" y="220" font-size="12.5" fill="#262c30">Read notifications</text>
+<circle cx="350.0" cy="215" r="5.2" fill="#175989"/>
+<circle cx="450.0" cy="215" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="550.0" cy="215" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="650.0" cy="215" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<text x="752" y="220" font-size="11.5" text-anchor="middle" fill="#5b6670">14</text>
+<rect x="24" y="232" width="772" height="34" fill="#f7fafc"/>
+<text x="32" y="254" font-size="12.5" fill="#262c30">Cancel order</text>
+<circle cx="350.0" cy="249" r="5.2" fill="#175989"/>
+<circle cx="450.0" cy="249" r="5.2" fill="#175989"/>
+<circle cx="550.0" cy="249" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="650.0" cy="249" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<text x="752" y="254" font-size="11.5" text-anchor="middle" fill="#5b6670">19</text>
+<text x="32" y="288" font-size="12.5" fill="#262c30">Confirm order</text>
+<circle cx="350.0" cy="283" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="450.0" cy="283" r="5.2" fill="#175989"/>
+<circle cx="550.0" cy="283" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="650.0" cy="283" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<text x="752" y="288" font-size="11.5" text-anchor="middle" fill="#5b6670">10, 19</text>
+<rect x="24" y="300" width="772" height="34" fill="#f7fafc"/>
+<text x="32" y="322" font-size="12.5" fill="#262c30">Pick order</text>
+<circle cx="350.0" cy="317" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="450.0" cy="317" r="5.2" fill="#175989"/>
+<circle cx="550.0" cy="317" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="650.0" cy="317" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<text x="752" y="322" font-size="11.5" text-anchor="middle" fill="#5b6670">11</text>
+<text x="32" y="356" font-size="12.5" fill="#262c30">Ship order</text>
+<circle cx="350.0" cy="351" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="450.0" cy="351" r="5.2" fill="#175989"/>
+<circle cx="550.0" cy="351" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="650.0" cy="351" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<text x="752" y="356" font-size="11.5" text-anchor="middle" fill="#5b6670">11</text>
+<rect x="24" y="368" width="772" height="34" fill="#f7fafc"/>
+<text x="32" y="390" font-size="12.5" fill="#262c30">Assign driver</text>
+<circle cx="350.0" cy="385" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="450.0" cy="385" r="5.2" fill="#175989"/>
+<circle cx="550.0" cy="385" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="650.0" cy="385" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<text x="752" y="390" font-size="11.5" text-anchor="middle" fill="#5b6670">5</text>
+<text x="32" y="424" font-size="12.5" fill="#262c30">Manage inventory</text>
+<circle cx="350.0" cy="419" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="450.0" cy="419" r="5.2" fill="#175989"/>
+<circle cx="550.0" cy="419" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="650.0" cy="419" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<text x="752" y="424" font-size="11.5" text-anchor="middle" fill="#5b6670">20, 21</text>
+<rect x="24" y="436" width="772" height="34" fill="#f7fafc"/>
+<text x="32" y="458" font-size="12.5" fill="#262c30">View assigned deliveries</text>
+<circle cx="350.0" cy="453" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="450.0" cy="453" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="550.0" cy="453" r="5.2" fill="#175989"/>
+<circle cx="650.0" cy="453" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<text x="752" y="458" font-size="11.5" text-anchor="middle" fill="#5b6670">5</text>
+<text x="32" y="492" font-size="12.5" fill="#262c30">Update delivery</text>
+<circle cx="350.0" cy="487" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="450.0" cy="487" r="5.2" fill="#175989"/>
+<circle cx="550.0" cy="487" r="5.2" fill="#175989"/>
+<circle cx="650.0" cy="487" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<text x="752" y="492" font-size="11.5" text-anchor="middle" fill="#5b6670">5, 13</text>
+<rect x="24" y="504" width="772" height="34" fill="#f7fafc"/>
+<text x="32" y="526" font-size="12.5" fill="#262c30">View reports</text>
+<circle cx="350.0" cy="521" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="450.0" cy="521" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="550.0" cy="521" r="5.2" fill="none" stroke="#c3ced6" stroke-width="1.1"/>
+<circle cx="650.0" cy="521" r="5.2" fill="#175989"/>
+<text x="752" y="526" font-size="11.5" text-anchor="middle" fill="#5b6670">15, 16</text>
+<line x1="24" y1="538" x2="796" y2="538" stroke="#9fb3c0" stroke-width="1"/>
+<text x="24" y="568" font-size="11.5" fill="#5b6670">Filled = the role may initiate the use case. Check column: browser check IDs from evidence/walkthrough/coverage-map.md.</text>
+</svg>
