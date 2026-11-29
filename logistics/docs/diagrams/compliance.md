@@ -23,7 +23,7 @@ The lecturer's criticism was one sentence long and applied to four figures: *som
 
 | Figure | Source |
 |---|---|
-| Roles and use cases | [`usecase.puml`](usecase.puml) → [`usecase.svg`](usecase.svg); submission variant `../../docs/submission/figures/roles-usecases.svg` |
+| Roles and use cases | [`../closure/usecase.puml`](../closure/usecase.puml) → [`../closure/usecase.svg`](../closure/usecase.svg); submission variant `../../docs/submission/figures/roles-usecases.svg` |
 | State model | [`state-machine.puml`](state-machine.puml) → [`state-machine.svg`](state-machine.svg) |
 | Sequence | [`sequence-diagram.puml`](sequence-diagram.puml) → [`sequence-diagram.svg`](sequence-diagram.svg) |
 | Entities | [`er.puml`](er.puml) → [`er.svg`](er.svg); submission variant `../../docs/submission/figures/er-attributed.svg` |

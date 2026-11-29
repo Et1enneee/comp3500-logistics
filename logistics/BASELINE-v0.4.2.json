@@ -1,6 +1,6 @@
 {
   "version": "v0.4.2-delivery",
-  "created_at_utc": "2026-11-30T05:19:38.619Z",
+  "created_at_utc": "2026-11-30T05:19:38.735Z",
   "derived_from": {
     "upstream_commit": "eddab17be9a29b7fb11769b60ac6afce1b3288c0",
     "upstream_source_zip_sha256": "92b1a918b99e99245079ef70e1761df55c83598f857f4760fd94c0190c545d24",
@@ -88,7 +88,7 @@
     "docs/design/adr/ADR-006-evidence-and-reproducibility.md": "55da2261b8f29f4293077ee86dbcc6a7d2c0600fb395dfca370e897cd5a07711",
     "docs/diagrams/architecture.puml": "94b346de4deb920d6b1ef1283fa9da156d414776752459b72356222586e72187",
     "docs/diagrams/architecture.svg": "fdc3a3c241cf26b6402305ae211f7b1511fea86cc5c06ca1ad90f6a2d6b340b7",
-    "docs/diagrams/compliance.md": "34dd82daaf05d7e89a7cf84cd17462725c5c5f02f18729053408a62bd63a3472",
+    "docs/diagrams/compliance.md": "deaa2ba31f0d9d12a92a8dabc6fc185dae738de35c7d85b8c21666f661dcabbe",
     "docs/diagrams/er.puml": "68051e9305e6203b1b86aad3a3c90108f4bd0ab93ceb98df6446028bf7c4b5a3",
     "docs/diagrams/er.svg": "a5c3e858b95b1132a2026165491c95b6d21753a70fe3ee59c5ec17174e98f305",
     "docs/diagrams/sequence-diagram.puml": "4e95cc6ecf4cc03f30eef4c125d208d01f3a80c6c408b3485330ef14acc6686e",
