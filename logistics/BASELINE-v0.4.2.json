@@ -1,12 +1,12 @@
 {
   "version": "v0.4.2-delivery",
-  "created_at_utc": "2026-11-30T05:19:38.497Z",
+  "created_at_utc": "2026-11-30T05:19:38.619Z",
   "derived_from": {
     "upstream_commit": "eddab17be9a29b7fb11769b60ac6afce1b3288c0",
     "upstream_source_zip_sha256": "92b1a918b99e99245079ef70e1761df55c83598f857f4760fd94c0190c545d24",
     "note": "Incremental development on the accepted v0.3.1 foundation; the core business chain was not rewritten, and neither the framework nor Prisma major versions were upgraded."
   },
-  "file_count": 226,
+  "file_count": 224,
   "source_files": {
     ".gitignore": "9e1e6b4f373f7905787276c9dd20e6c047f2427e76a409e154c745c3aeef20d7",
     "AGENTS.md": "063098f6cb31bb44c6f8fbea25b3876de7ee1e5f7d00a50dbab506f6415eb7f0",
@@ -123,8 +123,6 @@
     "docs/handoff/SHA256SUMS-v0.2.txt": "4f093d58114c98fd6c9a0e5734503d53411cec0e42f1208422de286b24172e5f",
     "docs/handoff/messages.md": "6284608eb3b60253cec181e5b4eaea85a24c5f9dbe2cf544dab8eaaac0f2f2ba",
     "docs/known-issues.md": "449d8662804c11f7bb5b568c1ac2d64d9503bf194e4fe7c6d9752572f4aea228",
-    "docs/process/Jaden-defects.md": "260ca1f7a7b37ae563287bd94ea5a01adbf43c298c58910f115a0e8ffc8a4e5e",
-    "docs/process/Jaden-test-plan.md": "f9cc386e7529a6f5b04c7cc0bee8486423c7809ce4501f733a08182333293b65",
     "docs/process/change-control.md": "cdcbdc56dd7969280e27575bdb30af5e2f76d30e4346a1b0380ba06a52e6981a",
     "docs/process/definition-of-done.md": "93556ddd33f0da17c7c3fb2c1db304fc750febac86b4f42d327cbd8a3bc95aa7",
     "docs/process/git-workflow.md": "51db81662043c16836a8759bfe10c88449caf684406ac4b213fcb02cb321f1b9",
