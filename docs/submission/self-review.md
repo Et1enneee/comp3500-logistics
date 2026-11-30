@@ -35,13 +35,13 @@ The course map (L5, system modelling) names six models, and L6 adds architectura
 
 - **No fake external users.** The validation section reports an in-team protocol and says so; inventing customer quotes would have been the easier and worse choice.
 - **No model we never built.** There is no PIM/PSM pair, no component-and-deployment view, and no ER diagram presented as a class diagram. The figures that exist are generated from, or checked against, the code.
-- **No over-length appendix.** The report is 950 words against the 1000-word limit; the depth lives in linked evidence, not in a padded report.
+- **No over-length appendix.** The report is 935 words against the 1000-word limit (995 with captions); the depth lives in linked evidence, not in a padded report.
 
 ## Checks that back the claims
 
 | Check | Command | Result at 30 Nov 2026 |
 |---|---|---|
-| Word count, figures and captions excluded | `sh docs/submission/wordcount.sh` | 950 / 1000 |
+| Word count, figures and captions excluded | `sh docs/submission/wordcount.sh` | 935 / 1000 (995 with captions) |
 | Submission gate: words, captions, links, figures, PDF digest | `node docs/submission/gate.mjs` | PASS |
 | Consistency audit: logs vs documents, signatures, version line, no student data | `node docs/submission/consistency-check.mjs` | PASS, 27 checks |
 | Source manifest matches the working tree | `cd logistics && shasum -a 256 -c SHA256SUMS.txt` | all OK |
@@ -53,3 +53,26 @@ The course map (L5, system modelling) names six models, and L6 adds architectura
 2. The interaction budget counts scripted actions; a real user's hesitation is invisible to it.
 3. The risk register is reviewed at meetings, but nothing enforces the review except the minutes that record it.
 4. The logbook and the report share numbers by construction; a reader who finds one wrong will find both wrong.
+
+## What the first cold read found, and what changed
+
+A reviewer read the report once without opening a link, then sampled ten links. The findings and the response:
+
+| Cold-read finding | Response in the delivered text |
+|---|---|
+| "Each closure cuts a baseline" contradicts two pairs of increments sharing a version | §2 now says only behaviour-changing increments cut a baseline, and Table A marks the diagram and CI-health rows as sharing v0.4.1 and v0.4.2 |
+| §7 says every operation was within three interactions, §8 says export moved from four to three | §8 now states the order of events: validation measured four, increment 7 closed it at three |
+| "later 409" undefined | FR-02 now reads "a repeat returns 409, nothing changes" |
+| "≥1 line", "both suites" ambiguous | "≥1 order line"; "driver and privacy suites" |
+| "median 2.1 minutes" ambiguous against the session rows | §7 now gives both: 2.1 minutes per session, 24 seconds per attempt |
+| Testers looked external | §7 now says "our QA pair, not external users" |
+| NFR-01's two ranges unattributed | §3 now attributes them: 30 API samples (3.2–13.6 ms), 3 paints (64–96 ms) |
+| "nine proposals" vs five rows in Table C | §8 now distinguishes nine reversals in the register from the five that changed a requirement |
+| Ten risks with no example | §9 names RK-03 and RK-06 and what they moved |
+| Captions only counted things | every caption now states the claim the figure supports |
+| 1000-word limit invisible to the reader | §1 states the limit and says where the depth lives |
+| "a gate" unexplained | §10 says what it does: resolves every link, checks the manifest |
+| `user-validation.md` returned 404 on one reader's client | the file is present on `main` (6905 bytes, checked by API); the report now also links the protocol and the raw rows beside it |
+| 64/64 success with no failure path looked too clean | kept as recorded, and the disclosure of who ran it now sits in the same sentence |
+
+Two findings were not fixed because they are true: validation was run by team members, and the performance figures come from a loopback demo host. Both are stated in the report rather than explained away.

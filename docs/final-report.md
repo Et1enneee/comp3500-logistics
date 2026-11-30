@@ -11,7 +11,7 @@ The submitted report is generated from source, not written twice:
 | Submission gate (words, links, figures, digest) | `node docs/submission/gate.mjs` |
 | Presentation narration and slide build | [`docs/submission/video-narration.md`](submission/video-narration.md), `python3 docs/submission/build-video.py` |
 
-Current state: **950 words** of body text under the course rule (1000 allowed), six figures (use case, state machine, class, sequence, activity, layering), ten sections and an evidence appendix; every claim carries a path, a date or a test count, and the gate resolves all 22 repository links in the report before the PDF is rendered.
+Current state: **935 words** of body text under the course rule (1000 allowed; 995 with captions), six figures (use case, state machine, class, sequence, activity, layering), ten sections and an evidence appendix; every claim carries a path, a date or a test count, and the gate resolves all 22 repository links in the report before the PDF is rendered.
 
 ## Evidence trail
 

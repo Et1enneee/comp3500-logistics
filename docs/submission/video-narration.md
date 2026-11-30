@@ -4,7 +4,7 @@
 
 This is Group 42's recorded presentation for COMP 3500 Software Engineering. Our project is a warehouse logistics management system, and the speakers are Tang Yi Jie, Chung Ngon Man and Yang Ting Zhang.
          Over the next twenty minutes we cover four things: what the system does, how the project was run, how it is designed and verified, and what we changed when we found that we were wrong.
-         Everything we say is in the repository, and the report is a five-page summary of the same evidence. We will keep the numbers concrete, because a number a reader can check is worth more than an adjective.
+         Everything we say is in the repository, and the report is a six-page summary of the same evidence. We will keep the numbers concrete, because a number a reader can check is worth more than an adjective.
 
 ## 02 · Scope — One warehouse, four roles  (0.7 min)
 
@@ -135,7 +135,7 @@ Seven people and one repository. The lead owned requirements, architecture, rele
 
 ## 24 · Summary — What we would tell another team  (0.7 min)
 
-To close. A five-page report of nine hundred and forty-nine words. One warehouse, four roles, thirteen use cases, seven states. Thirty-eight unit tests, one hundred and forty integration tests, two integrity checks, twenty-six browser checks, eleven walked operations and sixty-four unaided attempts. Everything is in the repository, and every number in the report resolves to a file.
+To close. A six-page report under the thousand-word limit, with six models. One warehouse, four roles, thirteen use cases, seven states. Thirty-eight unit tests, one hundred and forty integration tests, two integrity checks, twenty-six browser checks, eleven walked operations and sixty-four unaided attempts. Everything is in the repository, and every number in the report resolves to a file.
          What we would say to another team is simple: make the artefact the source of truth. A decision that is not in a minute does not exist, and a claim that is not in a test is an opinion.
          Thank you for watching.
 

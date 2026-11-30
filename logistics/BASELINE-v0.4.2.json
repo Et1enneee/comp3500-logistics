@@ -1,6 +1,6 @@
 {
   "version": "v0.4.2-delivery",
-  "created_at_utc": "2026-11-30T06:57:34.466Z",
+  "created_at_utc": "2026-11-30T07:23:07.537Z",
   "derived_from": {
     "upstream_commit": "eddab17be9a29b7fb11769b60ac6afce1b3288c0",
     "upstream_source_zip_sha256": "92b1a918b99e99245079ef70e1761df55c83598f857f4760fd94c0190c545d24",
@@ -133,7 +133,7 @@
     "docs/process/git-workflow.md": "00f0f212d74e79efa2b8e4a48d2390a8dcfa8171a72315b0c2f0174a1eababe7",
     "docs/process/increments.md": "fce28ea98bfea8524b4e6bb0f9fc7e7bdb0a6349b55a84fc49efb93fb142d45c",
     "docs/process/report-baseline-procedure.md": "84698daa6b5afde2b8d10cb3ba9eb17d7cf2664279828652f9d0abaf56bd51ea",
-    "docs/process/reversals.md": "8a4290013373ffcc00ceff590fc9ad39346a1dc60ac5c54945344b2ad2e5b967",
+    "docs/process/reversals.md": "a82ab86fcd91a07addc648af87744f0a8925ad71470ad7f5c06de8e00c6c69cf",
     "docs/process/reviews/01-planning-2026-10-11.md": "76272f21347bfc66e6e9fc30b069023042910c490df3803a4a9476fcc776ef2c",
     "docs/process/reviews/02-requirements-review-2026-10-17.md": "22929637e580ac8a7b997c29c4ab34b06654d88da7251304bf45cdd644908b8c",
     "docs/process/reviews/03-confirmation-2026-10-28.md": "a6e7fbb359c5753a8473998de8cfcc4d8f48c48d4699276cdc80bdf63ff13e13",

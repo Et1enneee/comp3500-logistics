@@ -72,7 +72,7 @@ const claims = [
   ["2 integrity", /2 integrity checks/],
   ["64 attempts", /64 (in )?total/],
   ["2.1 minutes", /median 2\.1 minutes/],
-  ["seven states", /seven states/],
+  ["seven states", /seven states/i],
   ["eight increments", /Increment \(date\)/],
 ];
 for (const [label, re] of claims) check(`report states ${label}`, re.test(report), re.test(report) ? "present" : "missing");
