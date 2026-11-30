@@ -24,6 +24,14 @@ manifest is concerned, and I did not regenerate the manifest in the same commit.
 - No test ever failed; nothing in the application changed.
 - Anyone reading the Actions list between 11:54 and 13:20 saw red on `main`.
 
+## It had happened once before
+
+The same failure — a documentation edit inside `logistics/` without regenerating the manifest — happened on
+4 November 2026 in run `41757351466`, and was fixed in run `41758556769` by regenerating the manifest by hand.
+Because the fix was manual, nothing stopped it recurring on 30 November. That is the difference this time: the
+submission gate now verifies the working tree against `SHA256SUMS.txt` before a PDF is produced, so the mistake
+is caught on the author's machine rather than in CI.
+
 ## Detection
 
 The failing step is named in the run summary; reproducing it locally takes one command:

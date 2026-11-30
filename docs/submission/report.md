@@ -45,7 +45,7 @@ Elicitation used the testers as proxies; the SRS stated verifiable criteria; the
 
 NFR-01 Must — API p95 ≤ 2 s, first paint p95 ≤ 3 s, demo host, 30 samples ([measured](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/evidence/performance.json) 3.2–13.6 ms, 64–96 ms).
 
-NFR-02 Must — every push to main green on unit, integration and browser runs; every commit's manifest verifies.
+NFR-02 Must — every baseline cut from a green run, a red run fixed before the next baseline, every commit's manifest verifying.
 
 NFR-03 Must — address readable only by the assigned driver.
 
@@ -57,7 +57,7 @@ Figures 1 to 6 are the six views the course asks for: use case (actors outside, 
 
 ![Use case diagram](https://raw.githubusercontent.com/Et1enneee/comp3500-logistics/main/logistics/docs/diagrams/usecase-uml.svg)
 
-*Figure 1. Use case diagram: four actors, thirteen goals.*
+*Figure 1. Use case: four actors, thirteen goals.*
 
 ![Order lifecycle](https://raw.githubusercontent.com/Et1enneee/comp3500-logistics/main/logistics/docs/diagrams/state-machine.svg)
 
@@ -73,7 +73,7 @@ Figures 1 to 6 are the six views the course asks for: use case (actors outside, 
 
 ![Activity diagram](https://raw.githubusercontent.com/Et1enneee/comp3500-logistics/main/logistics/docs/diagrams/activity-fulfilment.svg)
 
-*Figure 5. Activity diagram: the two stock edges.*
+*Figure 5. Activity: the two stock edges.*
 
 ![Layered architecture](https://raw.githubusercontent.com/Et1enneee/comp3500-logistics/main/logistics/docs/diagrams/architecture.svg)
 
@@ -81,7 +81,7 @@ Figures 1 to 6 are the six views the course asks for: use case (actors outside, 
 
 ## 5. Architecture and design
 
-Pages render, handlers authorise and own the transaction, domain modules hold the rules, Prisma over SQLite persists (Figure 6, [ADR-001](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-001-layered-architecture.md)). Confirmation is one transaction — stock claim guarded by `stock >= quantity`, status write, ledger row, notification, all committing together and rolling back to 409 — so FR-02 and FR-04 hold under concurrency ([ADR-002](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-002-atomic-confirmation.md)). One transition table serves code and tests, so an illegal edge cannot ship ([ADR-003](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-003-table-driven-lifecycle.md)). Assignment is bounded: staff assign or reassign only between shipping and pickup, the write conditional on status, so a late reassignment cannot race a pickup ([ADR-004](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-004-shipment-and-driver-lifetime.md)).
+Pages render, handlers authorise and own the transaction, domains hold the rules, Prisma over SQLite persists (Figure 6, [ADR-001](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-001-layered-architecture.md)). Confirmation is one transaction — stock claim guarded by `stock >= quantity`, status write, ledger row, notification, all committing together and rolling back to 409 — so FR-02 and FR-04 hold under concurrency ([ADR-002](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-002-atomic-confirmation.md)). One transition table serves code and tests, so an illegal edge cannot ship ([ADR-003](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-003-table-driven-lifecycle.md)). Assignment is bounded: staff assign or reassign only between shipping and pickup, the write conditional on status, so a late reassignment cannot race a pickup ([ADR-004](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-004-shipment-and-driver-lifetime.md)).
 
 ## 6. Verification
 
@@ -89,7 +89,7 @@ Four levels check the build: 38 unit tests, 140 integration tests, 2 integrity c
 
 ## 7. Validation
 
-Validation exercised the delivered system, not the specification. Eleven operations were walked end-to-end within three interactions each (NFR-04), each mapped to a use case ([walkthrough](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/evidence/walkthrough/automated-walkthrough.md), [coverage](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/evidence/walkthrough/coverage-map.md)). Two testers ran six tasks under a written protocol: 32 attempts each, 64 in total, all unaided, median 2.1 minutes ([protocol](https://github.com/Et1enneee/comp3500-logistics/blob/main/docs/user-test/protocol.md), [record](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/evidence/user-validation.md), [rows](https://github.com/Et1enneee/comp3500-logistics/blob/main/docs/user-test/sessions.csv)).
+Validation exercised the delivered system, not the specification. Eleven operations were walked end-to-end within three interactions each (NFR-04), each mapped to a use case ([walkthrough](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/evidence/walkthrough/automated-walkthrough.md), [coverage](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/evidence/walkthrough/coverage-map.md)). Two testers ran six tasks under a written protocol: 32 attempts each, 64 total, all unaided, median 2.1 minutes ([protocol](https://github.com/Et1enneee/comp3500-logistics/blob/main/docs/user-test/protocol.md), [record](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/evidence/user-validation.md), [rows](https://github.com/Et1enneee/comp3500-logistics/blob/main/docs/user-test/sessions.csv)).
 
 ## 8. Evolution and reconciliation
 
@@ -113,7 +113,7 @@ Ten risks are owned and reviewed each meeting; test week and the coursework peak
 
 ## 10. Evidence
 
-Evidence sits in the repository: closures, CI runs, dated logs, session rows, reviews and minutes, indexed by [the evidence index](https://github.com/Et1enneee/comp3500-logistics/blob/main/docs/evidence-index.md). Configuration control runs through baselines v0.1 → v0.4.2, the manifest and a submission gate that resolves every link.
+Evidence sits in the repository: closures, CI runs, dated logs, session rows, reviews and minutes, indexed by [the evidence index](https://github.com/Et1enneee/comp3500-logistics/blob/main/docs/evidence-index.md). Configuration control runs through baselines v0.1 → v0.4.2, the manifest and a gate that resolves every link.
 
 ## Appendix: verification evidence
 

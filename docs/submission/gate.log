@@ -1,10 +1,11 @@
 Submission gate · COMP 3500SEF · Group 42
 report: docs/submission/report.md
 
-PASS  word count        952 / 1000
+PASS  word count        953 / 1000
 PASS  figure captions   6 / 6
 PASS  repository links  23 checked, 0 broken
 PASS  figure sources    6 referenced, 0 missing
-PASS  PDF digest        sha256 8a850394425c4f0d…
+PASS  source manifest   230 files match
+PASS  PDF digest        sha256 a9439283f9baf721…
 
 Result: PASS — the report is fit to upload

@@ -28,6 +28,7 @@ cb77f8bf  2026-11-30  ok (224 files)      ok        ok      docs(presentation): 
 4c9fb349  2026-11-30  ok (230 files)      ok        ok      docs: align the figure count across the logbook, index and
 363d2f11  2026-11-30  ok (230 files)      ok        ok      docs(process): publish the manifest-gate incident, restate
 e5e0ff91  2026-11-30  ok (230 files)      ok        ok      docs(report): rebuild the PDF for the restated NFR-02 and 
+67349be9  2026-11-30  ok (230 files)      ok        ok      test(evidence): refresh the gate, consistency and history 
 
-Commits checked: 27; failures: 0
+Commits checked: 28; failures: 0
 PASS — every commit's manifest verifies, every PDF matches its digest, author and committer dates agree

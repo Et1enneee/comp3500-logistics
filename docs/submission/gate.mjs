@@ -13,7 +13,7 @@
 
 import { readFileSync, existsSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -60,6 +60,18 @@ const figures = [...report.matchAll(/https:\/\/raw\.githubusercontent\.com\/Et1e
 const brokenFigures = figures.filter((f) => !existsSync(path.join(root, f)));
 record("figure sources", brokenFigures.length === 0 && figures.length === CAPTIONS,
   `${figures.length} referenced, ${brokenFigures.length} missing`);
+
+// 4b. the working tree matches its own manifest
+let manifestOk = false;
+let manifestDetail = "manifest missing";
+const sums = path.join(root, "logistics/SHA256SUMS.txt");
+if (existsSync(sums)) {
+  const r = spawnSync("shasum", ["-a", "256", "-c", "SHA256SUMS.txt"], { cwd: path.join(root, "logistics"), encoding: "utf8" });
+  manifestOk = r.status === 0;
+  const files = readFileSync(sums, "utf8").trim().split("\n").length;
+  manifestDetail = manifestOk ? `${files} files match` : "MISMATCH — regenerate with node scripts/write-baseline.mjs";
+}
+record("source manifest", manifestOk, manifestDetail);
 
 // 5. PDF digest
 let pdfOk = false;

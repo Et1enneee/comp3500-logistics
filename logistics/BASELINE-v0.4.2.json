@@ -1,6 +1,6 @@
 {
   "version": "v0.4.2-delivery",
-  "created_at_utc": "2026-11-30T06:30:52.171Z",
+  "created_at_utc": "2026-11-30T06:38:05.496Z",
   "derived_from": {
     "upstream_commit": "eddab17be9a29b7fb11769b60ac6afce1b3288c0",
     "upstream_source_zip_sha256": "92b1a918b99e99245079ef70e1761df55c83598f857f4760fd94c0190c545d24",
@@ -130,7 +130,7 @@
     "docs/known-issues.md": "27fe799d3874206fff008ca64cd5bc30e2b7219eba714c6d30777553d1d1e0bd",
     "docs/process/change-control.md": "68155166c130c8b32d811be7d58a8da9cef40471a99ed6c94e2073e26f32680f",
     "docs/process/definition-of-done.md": "dcea13d0abcdc8684d4bb8ea4a4e5dc9d7ff54cbe467f39a983e7d090312be0d",
-    "docs/process/git-workflow.md": "5ee795303a7fa91a92ee03585cf499d236366f09f5911c60b7dbba793f33ae98",
+    "docs/process/git-workflow.md": "00f0f212d74e79efa2b8e4a48d2390a8dcfa8171a72315b0c2f0174a1eababe7",
     "docs/process/increments.md": "fce28ea98bfea8524b4e6bb0f9fc7e7bdb0a6349b55a84fc49efb93fb142d45c",
     "docs/process/report-baseline-procedure.md": "84698daa6b5afde2b8d10cb3ba9eb17d7cf2664279828652f9d0abaf56bd51ea",
     "docs/process/reversals.md": "8a4290013373ffcc00ceff590fc9ad39346a1dc60ac5c54945344b2ad2e5b967",
@@ -148,7 +148,7 @@
     "docs/reference/legacy/test-plan-v0-historical.md": "f9cc386e7529a6f5b04c7cc0bee8486423c7809ce4501f733a08182333293b65",
     "docs/reference/legacy/traceability-v0.md": "3c88f51d54b94eda667db472d0707bc3d0cb22dea5203df03475205dba18d6c4",
     "docs/requirements/risk-coverage.md": "6981b2faaba7c96b2587a15686fa51a562a6ac0f2241e548bf4d9262d86c86fe",
-    "docs/requirements/srs.md": "3358b8ba6ddd2d83bc658eb67d1554a9e2394a6d8e2957c764b28de427e6edd8",
+    "docs/requirements/srs.md": "3035d6aa22f55705cf2410982f20d64a3863ea773fe7f23b8d5cd906bc700b1d",
     "docs/test-plan.md": "11b0cab04127a3264b50f12554c3b59308cd8bc2782e978e4808bf14581a9d23",
     "docs/traceability.md": "a83a0882492d1b2517cce0bb4c7cf94cef514def76a45a6ff1ec40229f3b1e5a",
     "docs/verification-foundation.md": "b57cb79ef452d57eef2648a22182210824d9416cbaa24b8d8448e19e771a5c06",

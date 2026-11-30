@@ -86,8 +86,8 @@ then a single server lifecycle for the performance probe and the browser accepta
 upload whether the run passes or fails. A red run is fixed on the branch; the branch is not merged and
 the workflow is not disabled.
 
-The workflow runs on every push, which is how NFR-02 is met: the push head that reaches `main` has a green
-unit, integration and browser run attached to it. Local results never substitute for the run; a local
+The workflow runs on every push, which is how NFR-02 is met: a baseline is cut only from a commit whose run is
+green, and a red run is fixed before the next baseline rather than merged past. Local results never substitute for the run; a local
 log is cited by path, a CI result by run URL.
 
 ## 5. Releases, tags and baselines

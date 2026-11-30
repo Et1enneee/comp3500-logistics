@@ -70,7 +70,7 @@ const claims = [
   ["140 integration", /140 integration tests/],
   ["26 browser", /26 browser acceptance checks/],
   ["2 integrity", /2 integrity checks/],
-  ["64 attempts", /64 in total/],
+  ["64 attempts", /64 (in )?total/],
   ["2.1 minutes", /median 2\.1 minutes/],
   ["seven states", /seven states/],
   ["eight increments", /Increment \(date\)/],
