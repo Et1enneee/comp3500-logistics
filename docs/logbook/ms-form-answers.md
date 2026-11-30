@@ -3,12 +3,12 @@
 Form: https://forms.cloud.microsoft/r/R6bLH9gHhU · deadline 8 December 2026, 23:59
 Uploads: this logbook PDF (Q6) and the group report PDF (Q7). Both are rendered from this repository.
 
-Replace the bracketed placeholders before submitting: `[MEMBER_NUMBER]`, `[VIDEO_URL]`.
+One placeholder remains before submitting: `[VIDEO_URL]`. Member numbering follows ascending student ID, which is how OLE lists a group; if OLE shows Tang Yi Jie as another number, change Q2 and the logbook cover line, then re-render.
 
 | # | Field | Answer | Limit |
 |---|---|---|---|
 | 1 | Project group number | `42` | ≤ 70 |
-| 2 | Member number | `[MEMBER_NUMBER]` | ≤ 10 |
+| 2 | Member number | `2` | ≤ 10 |
 | 6 | Personal logbook PDF | `TangYiJie-COMP3500SEF-Logbook.pdf` | 1 file, ≤ 10 MB |
 | 7 | Group report PDF | `COMP3500SEF-Final-Report-Group42.pdf` | 1 file, ≤ 10 MB |
 | 8 | Repository URL | `https://github.com/Et1enneee/comp3500-logistics` | URL |

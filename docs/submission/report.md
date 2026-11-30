@@ -2,7 +2,7 @@ https://github.com/Et1enneee/comp3500-logistics
 
 # COMP 3500SEF · Final Report — Warehouse Logistics Management System
 
-**Group 42:** Tang Yi Jie, Yin Pei Xu, Tang Chao, Yang Ting Zhang, Wu Peng Bo, Chung Ngon Man, Li Mu Qiu  
+**Group 42:** Tang Yi Jie (lead), Yin Pei Xu (engine), Tang Chao (interface), Yang Ting Zhang (models), Wu Peng Bo (documentation), Chung and Li (test and QA)  
 **Run** (Node 24): `npm run setup`, `db:setup`, `db:seed:demo`, `dev:local` ([README](https://github.com/Et1enneee/comp3500-logistics/blob/main/README.md))
 
 ## 1. Problem and scope
@@ -28,7 +28,7 @@ An increment opens on a trigger and closes only on a review record or test run, 
 
 ## 3. Requirements
 
-Elicitation used the testers as proxy users; the SRS stated verifiable criteria; the 17 October review validated them; the change log managed them. Each functional requirement carries a priority, an observable criterion and its test, so Table B is the traceability spine ([traceability](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/traceability.md)).
+Elicitation used the testers as proxy users; the SRS stated verifiable criteria; the October review validated them; the change log managed them. Each functional requirement carries a priority, an observable criterion and its test, so Table B is the traceability spine ([traceability](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/traceability.md)).
 
 **Table B. Requirements**
 
@@ -63,7 +63,7 @@ Figure 2 is the lifecycle in `lib/constants.ts`: seven states, seven transitions
 
 *Figure 2. Order lifecycle: seven states, seven transitions.*
 
-Figure 3 carries requirements into the schema: `Shipment.orderId` is unique, so an order has at most one shipment; the address sits on the order while `Shipment.driverId` decides who may read it; `InventoryLog` keeps the signed delta.
+Figure 3 carries requirements into the schema: `Shipment.orderId` is unique, so an order has at most one shipment; the address sits on the order while `Shipment.driverId` decides who may read it.
 
 ![Entities](https://raw.githubusercontent.com/Et1enneee/comp3500-logistics/main/docs/submission/figures/er-attributed.svg)
 
@@ -75,7 +75,7 @@ Figure 3 carries requirements into the schema: `Shipment.orderId` is unique, so 
 
 ## 5. Architecture and design
 
-Pages render, handlers authorise and own the transaction, domain modules hold the rules, Prisma over SQLite persists (Figure 5, [ADR-001](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-001-layered-architecture.md)). Confirmation is one transaction — stock claim guarded by `stock >= quantity`, status write, ledger row, notification, all committing together and rolling back to 409 — which keeps FR-02 and FR-04 true under concurrency ([ADR-002](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-002-atomic-confirmation.md)). One transition table serves code and tests, so an illegal edge cannot ship ([ADR-003](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-003-table-driven-lifecycle.md)). Assignment is bounded: staff assign or reassign only between shipping and pickup, the write conditional on status, so a late reassignment cannot race a pickup ([ADR-004](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-004-shipment-and-driver-lifetime.md)).
+Pages render, handlers authorise and own the transaction, domain modules hold the rules, Prisma over SQLite persists (Figure 5, [ADR-001](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-001-layered-architecture.md)). Confirmation is one transaction — stock claim guarded by `stock >= quantity`, status write, ledger row, notification, all committing together and rolling back to 409 — keeping FR-02 and FR-04 true under concurrency ([ADR-002](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-002-atomic-confirmation.md)). One transition table serves code and tests, so an illegal edge cannot ship ([ADR-003](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-003-table-driven-lifecycle.md)). Assignment is bounded: staff assign or reassign only between shipping and pickup, the write conditional on status, so a late reassignment cannot race a pickup ([ADR-004](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-004-shipment-and-driver-lifetime.md)).
 
 ![Layered architecture](https://raw.githubusercontent.com/Et1enneee/comp3500-logistics/main/logistics/docs/diagrams/architecture.svg)
 
@@ -83,7 +83,7 @@ Pages render, handlers authorise and own the transaction, domain modules hold th
 
 ## 6. Verification
 
-Four levels check the build against §3: 38 unit tests, 140 integration tests, 2 integrity checks, 26 browser acceptance checks. Tests are state-transition based: one table yields legal and illegal edges. Integrity guards configuration: the packaged submission's SHA-256 manifest must match source, and the destructive reset requires `RESET_DEMO_DATA=YES` ([integrity](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/tests/integrity.check.mjs)).
+Four levels check the build against §3: 38 unit tests, 140 integration tests, 2 integrity checks, 26 browser acceptance checks. Tests are state-transition based: one table yields legal and illegal edges. Integrity guards configuration: the packaged submission's SHA-256 manifest must match source, and the reset requires `RESET_DEMO_DATA=YES` ([integrity](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/tests/integrity.check.mjs)).
 
 ## 7. Validation
 
@@ -91,7 +91,7 @@ Validation exercised the delivered system, not the specification. Eleven operati
 
 ## 8. Evolution and reconciliation
 
-Three requirements changed, each costed before acceptance ([change log](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/CHANGELOG.md)). NFR-01 and NFR-02 were restated once hosting was dropped; export moved from four interactions to three after the combined path still measured four and was rejected; two tests closed the CI-health gap. Table C records source, date and disposition.
+Three requirements changed, each costed before acceptance, and nine of our own proposals were overturned by measurement ([change log](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/CHANGELOG.md), [reversals](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/process/reversals.md)). NFR-01 and NFR-02 were restated once hosting was dropped; export moved from four interactions to three after the combined path still measured four and was rejected; two tests closed the CI-health gap. Table C records source, date and disposition, and names its signatory.
 
 **Table C. Feedback**
 
@@ -107,7 +107,7 @@ Three requirements changed, each costed before acceptance ([change log](https://
 
 ## 9. Risk management
 
-Ten risks are owned and reviewed at every meeting; test week and the coursework peak decided which increments ran late ([register](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/process/risks.md)).
+Ten risks are owned and reviewed each meeting; test week and the coursework peak decided which increments ran late ([register](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/process/risks.md)).
 
 ## 10. Evidence
 
@@ -121,5 +121,3 @@ Evidence sits in the repository: closures, CI runs, dated logs, session rows, re
 | Integration | 140 | [integration.log](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/evidence/test-logs/2026-11-12-regression/integration.log) | 140 passed |
 | Integrity | 2 | [integrity.check.mjs](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/tests/integrity.check.mjs) | both pass |
 | Browser | 26 | [browser.log](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/evidence/test-logs/2026-11-12-regression/browser.log) | 26 checks |
-| Walkthrough | 11 | [walkthrough](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/evidence/walkthrough/automated-walkthrough.md) | ≤3 each |
-| User test | 64 | [sessions.csv](https://github.com/Et1enneee/comp3500-logistics/blob/main/docs/user-test/sessions.csv) | 64/64 unaided |

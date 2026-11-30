@@ -32,6 +32,6 @@
 
 ## Before submitting
 
-1. Replace `[MEMBER_NUMBER]` in `logbook.md` and `ms-form-answers.md` with the number assigned in OLE, re-render, and re-copy to `TangYiJie-COMP3500SEF-Logbook.pdf`.
+1. Check the member number (2, from ascending student ID) against OLE; if it differs, change it in `logbook.md` and `ms-form-answers.md`, re-render, and re-copy to `TangYiJie-COMP3500SEF-Logbook.pdf`.
 2. Put the recorded presentation link into `[VIDEO_URL]` in `ms-form-answers.md`.
 3. Upload `TangYiJie-COMP3500SEF-Logbook.pdf` and `../submission/COMP3500SEF-Final-Report-Group42.pdf` to the form.

@@ -3,8 +3,8 @@ report: docs/submission/report.md
 
 PASS  word count        952 / 1000
 PASS  figure captions   5 / 5
-PASS  repository links  22 checked, 0 broken
+PASS  repository links  23 checked, 0 broken
 PASS  figure sources    5 referenced, 0 missing
-PASS  PDF digest        sha256 6ce493ef62458e6b…
+PASS  PDF digest        sha256 6bb510d662eb269b…
 
 Result: PASS — the report is fit to upload
