@@ -32,7 +32,7 @@ I led a seven-person team from topic choice on 18 September to submission on 8 D
 
 **Requirements and models.** I wrote the SRS baseline on 30 September, froze the contracts on 8 October, and owned the traceability matrix. I introduced NFR-04, the interaction budget of at most three in-app interactions per core operation, because "usable" is not a verifiable requirement until it has a measure. I wrote the seven-state lifecycle table that code and tests share, and I redrew the state and use-case figures after the lecturer's critique on 9 November.
 
-**Implementation.** I owned the confirmation boundary: the guarded stock claim, the per-SKU ledger row, the notification and the rollback to 409 that make FR-02 and FR-04 true under concurrent requests. I wrote the failing tests before the fix on 22 October, and later the two regression tests that closed the CI-health gap.
+**Implementation.** I owned the confirmation boundary: the guarded stock claim, the per-SKU ledger row, the notification and the rollback to 409 that make FR-02 and FR-04 true under concurrent requests. I wrote the failing tests before the fix on 22 October, and later the two regression tests that closed the CI-health gap. I also owned the structure of the test plan and the acceptance criterion behind every functional requirement, the user-test protocol, the recording deck, and the audit scripts that check the evidence before submission.
 
 **Release and submission.** I cut every baseline, wrote the SHA-256 manifest and the integrity check, and built the submission gate that recounts words and resolves links before the PDF is rendered. I wrote the report and the shooting script for the recorded presentation.
 
@@ -196,6 +196,8 @@ Between 31 October and 15 November the report, the evidence review and the prese
 | Decision records | Wrote ADR-001 to ADR-006 with the rejected alternatives | `logistics/docs/design/adr/` |
 | Release control | Cut every baseline, wrote the SHA-256 manifest and the integrity check | `logistics/SHA256SUMS.txt`, `logistics/tests/integrity.check.mjs` |
 | CI health | Wrote the two regression tests that took the unit suite from 36 to 38 | `logistics/scripts/soak-summary.test.mjs` |
+| Test design | Set the four test levels and wrote the acceptance criterion for each FR; the QA pair supplied the case inventory and ran them | `logistics/docs/test-plan.md`, `logistics/docs/acceptance.md` |
+| Recording deck | Built the 23-slide deck, captured the annotated application screens and wrote the script | `docs/submission/Group42-Recording-Deck.pptx` |
 | Report and gate | Wrote the report and the submission gate that counts words and resolves links | `docs/submission/` |
 | Meetings and risks | Chaired twelve meetings; kept the risk register with Yang Ting Zhang | `docs/process/meetings/`, `logistics/docs/process/risks.md` |
 

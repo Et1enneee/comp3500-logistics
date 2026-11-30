@@ -35,6 +35,12 @@ ac0fcf6a  2026-11-30  ok (230 files)      ok        ok      docs(process): state
 0435d8f3  2026-11-30  ok (230 files)      ok        ok      docs(report): answer the cold read — baseline rule, valida
 0bfb7b3a  2026-11-30  ok (230 files)      ok        ok      docs(presentation): a new 19-slide deck with an 18-minute 
 6b21a079  2026-11-30  ok (230 files)      ok        ok      chore: hand the recording back to the team; keep the deck 
+6c0188fa  2026-11-30  ok (230 files)      ok        ok      docs(report): reconcile the operation counts and name the 
+a9a634c9  2026-11-30  ok (230 files)      ok        ok      docs(presentation): recording deck and time-ordered script
+df0534ad  2026-11-30  ok (230 files)      ok        ok      docs(presentation): deduplicate the script and rebalance s
+b69f461c  2026-11-30  ok (230 files)      ok        ok      docs(presentation): real application screenshots with call
+87c546b8  2026-11-30  ok (230 files)      ok        ok      docs(logbook): align the logbook word count with the deliv
+cb759b13  2026-11-30  ok (230 files)      ok        ok      docs(logbook): add the four interim checkpoints from the t
 
-Commits checked: 34; failures: 0
+Commits checked: 40; failures: 0
 PASS — every commit's manifest verifies, every PDF matches its digest, author and committer dates agree

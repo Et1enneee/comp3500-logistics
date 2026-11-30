@@ -17,9 +17,9 @@ One placeholder remains before submitting: `[VIDEO_URL]`. Member numbers below f
 | 14 | Group leader | Yes | — |
 | 16 | Submit confirmation | `212` | = 212 |
 
-## 3. Individual contribution (390 characters)
+## 3. Individual contribution (394 characters)
 
-> As leader I ran the process: 14 meetings, 8 review-gated increments and the v0.1 to v0.4.2 baselines. I wrote the SRS, froze the contracts and the seven-state table code and tests share, specified the atomic confirmation (guarded claim, ledger row, rollback to 409), wrote the failing tests first, and added two CI-health tests. I built the submission gate, the report and the video script.
+> As leader I ran the process: 14 meetings, 8 review-gated increments, baselines v0.1 to v0.4.2. I wrote the SRS, contracts, test plan and acceptance criteria, and the seven-state table code and tests share. I specified the atomic confirmation (guarded claim, ledger, rollback to 409), wrote the failing tests first, added two CI-health tests, built the manifest, gate, report and recording deck.
 
 ## 4. Main challenges (396 characters)
 
@@ -70,13 +70,13 @@ Percentages are my estimate of effort across the whole project; they sum to 100%
 
 | Member | Name | Contribution | Share |
 |---|---|---|---|
-| 1 | Tang Yi Jie (leader) | Process and review gates, SRS and contracts, lifecycle table, atomic confirmation, baselines and manifest, integrity check, submission gate, report, video script | 20% |
-| 2 | Yin Pei Xu | Core engine: order state machine, stock claim and ledger, data layer, shipment numbering; the transaction survived every later increment | 18% |
-| 3 | Wu Peng Bo | Minutes for fourteen meetings, change log, SRS and report formatting, evidence archiving | 12% |
-| 4 | Li Mu Qiu | Test execution, evidence screenshots, usability walkthrough protocol, 32 unaided validation attempts | 12% |
-| 5 | Chung Ngon Man | Test plan, state-transition and negative cases, review chair for the v0.2 integration, 32 unaided validation attempts | 12% |
-| 6 | Tang Chao | Interface: order form, tracking page, report page, and the interaction-budget work that made NFR-04 measurable | 13% |
-| 7 | Yang Ting Zhang | Modelling: use-case, state, entity and sequence diagrams, and the four-day redraw after the lecturer's critique; risk register co-owner | 13% |
+| 1 | Tang Yi Jie (leader) | Process and review gates, SRS and contracts, test plan and acceptance criteria, lifecycle table, atomic confirmation, baselines and manifest, integrity checks, submission gate, report, recording deck and script | 30% |
+| 2 | Yin Pei Xu | Core engine: order state machine, stock claim and ledger, data layer, shipment numbering; the transaction survived every later increment | 16% |
+| 3 | Wu Peng Bo | Minutes for fourteen meetings, change log, SRS and report formatting, evidence archiving | 10% |
+| 4 | Li Mu Qiu | Test execution, evidence screenshots, observer script, 32 unaided validation attempts | 10% |
+| 5 | Chung Ngon Man | Case inventory and negative cases, review chair for the v0.2 integration, 32 unaided validation attempts | 11% |
+| 6 | Tang Chao | Interface: order form, tracking page, report page, and the interaction-budget work that made NFR-04 measurable | 11% |
+| 7 | Yang Ting Zhang | Modelling: use-case, state, entity and sequence diagrams, and the four-day redraw after the lecturer's critique; risk register co-owner | 12% |
 
 Two notes for the record. First, the confirmation boundary was specified and tested by me but implemented by Yin Pei Xu; I do not claim his code. Second, the 64 validation attempts were run by Chung Ngon Man and Li Mu Qiu; my part was the protocol and the reading of the results.
 
