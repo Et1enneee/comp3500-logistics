@@ -30,6 +30,7 @@ cb77f8bf  2026-11-30  ok (224 files)      ok        ok      docs(presentation): 
 e5e0ff91  2026-11-30  ok (230 files)      ok        ok      docs(report): rebuild the PDF for the restated NFR-02 and 
 67349be9  2026-11-30  ok (230 files)      ok        ok      test(evidence): refresh the gate, consistency and history 
 ac0fcf6a  2026-11-30  ok (230 files)      ok        ok      docs(process): state NFR-02 as baseline-level green, add t
+3e72301d  2026-11-30  ok (230 files)      ok        ok      docs(report): say that the four verification levels run au
 
-Commits checked: 29; failures: 0
+Commits checked: 30; failures: 0
 PASS — every commit's manifest verifies, every PDF matches its digest, author and committer dates agree
