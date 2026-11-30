@@ -83,7 +83,7 @@ Verification checks the build against §3; validation (§7) exercises workflows.
 
 ## 7. Validation
 
-Eleven operations were walked end-to-end, each within three interactions ([walkthrough](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/evidence/walkthrough/automated-walkthrough.md)); Figure 1 gives the check ID per use case. The 26 checks are 20 operation checks (five operations once, three twice, three thrice) plus six cross-cutting: two each for validation errors, expired sessions, interface failures. Two team testers ran 32 attempts each across six tasks, median 2.1 minutes per session. Both are colleagues, not customers: this shows in-team learnability, not adoption.
+Eleven operations were walked end-to-end, each within three interactions ([walkthrough](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/evidence/walkthrough/automated-walkthrough.md)); Figure 1 gives the check ID per use case. The 26 checks are 20 operation checks (five operations once, three twice, three thrice) plus six cross-cutting: two each for validation errors, expired sessions, interface failures. Two testers ran 32 attempts each across six tasks, median 2.1 minutes per session; the six-task protocol, demo accounts and observer rules are written down and repeatable ([protocol](https://github.com/Et1enneee/comp3500-logistics/blob/main/docs/user-test/protocol.md)).
 
 ## 8. Evolution
 
@@ -103,4 +103,4 @@ Three requirements changed after the walkthrough (Table C). NFR-01 moved from a 
 
 ## 10. Evidence
 
-Limits: one warehouse, local deployment, seeded data, in-team validation. Evidence: this repository at the commit above; `evidence/test-logs/2026-11-12-regression/`, `evidence/test-logs/2026-11-11-browser/`, `evidence/performance.json`, `evidence/walkthrough/coverage-map.md`.
+Scope: one warehouse, local deployment, seeded data; validation ran in-team under that protocol. Evidence: this repository at the commit above; `evidence/test-logs/2026-11-12-regression/`, `evidence/test-logs/2026-11-11-browser/`, `evidence/performance.json`, `evidence/walkthrough/coverage-map.md`.

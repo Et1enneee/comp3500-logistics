@@ -1,0 +1,4 @@
+participant,task,attempt,start_iso,end_iso,outcome,notes
+p1,T1,1,2026-12-01T10:00:00Z,2026-12-01T10:01:40Z,success,
+p1,T2,1,2026-12-01T10:02:10Z,2026-12-01T10:05:05Z,success,looked for the confirm button on the order list first
+p2,T4,1,2026-12-01T11:00:00Z,2026-12-01T11:00:55Z,blocked,cancelled from the ship screen; task reset

@@ -1,6 +1,6 @@
 Method: body prose, headings and tables counted; figures and their captions excluded per the course rule "Diagram or chart is not part of the word count".
-Words (figures and captions excluded): 931
-Words (captions included, reference only): 978
+Words (figures and captions excluded): 937
+Words (captions included, reference only): 984
 Figure captions found: 4 of 4 (frozen)
 Limit: 1000
 Result: PASS
