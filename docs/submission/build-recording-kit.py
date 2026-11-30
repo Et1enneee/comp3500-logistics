@@ -233,6 +233,18 @@ for (index, pos), who in REASSIGN.items():
 
 S[19]["lines"].append(("Li Mu Qiu", "The finding that mattered was the export: the sessions measured it at four interactions, and that number is what closed the change. A test that finds nothing is usually a test that asks nothing."))
 
+
+# --------------------------------------------------------------- deduplicate
+DROP = [
+    "The two QA members, independent of the module authors, ran six tasks built from the eleven operations",
+    "The minutes are the reason this presentation can be specific",
+    "The replenishment path shows the same decision",
+    "The cost of that choice is visible in the handler files",
+    "Each review record names the chair, the recorder, the findings and the exit criterion",
+]
+for i, sl in enumerate(S):
+    sl["lines"] = [(w, line) for (w, line) in sl["lines"] if not any(d in line for d in DROP)]
+
 # --------------------------------------------------------------------- build
 prs = Presentation()
 prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)

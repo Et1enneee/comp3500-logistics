@@ -1,44 +1,44 @@
 # Recording script — Group 42
 
-Total 20:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
+Total 19:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 | # | Slide | Start | End | Speaker |
 |---|---|---|---|---|
 | 01 | One order, and every decision behind it | 00:00 | 00:59 | Tang Yi Jie |
 | 02 | One workflow, four roles | 00:59 | 02:02 | Tang Yi Jie |
 | 03 | Seven decisions that fixed the boundary | 02:02 | 02:56 | Tang Yi Jie + Wu Peng Bo |
-| 04 | Evidence informed each increment | 02:56 | 03:54 | Tang Yi Jie |
-| 05 | FRs specify behaviour; NFRs set targets | 03:54 | 04:47 | Tang Yi Jie + Chung Ngon Man |
-| 06 | Non-functional requirements, measured | 04:47 | 05:42 | Tang Yi Jie |
-| 07 | One worked example: the low-stock boundary | 05:42 | 06:35 | Tang Yi Jie + Yin Pei Xu |
-| 08 | Actors connect to goals | 06:35 | 07:40 | Yang Ting Zhang |
-| 09 | State controls inventory effects | 07:40 | 08:35 | Yin Pei Xu |
-| 10 | The data that carries the rules | 08:35 | 09:31 | Yang Ting Zhang |
-| 11 | One confirm flow, two outcomes | 09:31 | 10:17 | Yin Pei Xu |
-| 12 | How the work flows between roles | 10:17 | 10:58 | Yang Ting Zhang |
-| 13 | Rules and stock stay together | 10:58 | 11:34 | Yin Pei Xu |
-| 14 | Decisions, with the alternatives we rejected | 11:34 | 12:30 | Yin Pei Xu |
-| 15 | Interface meets a budget, not a taste | 12:30 | 13:23 | Tang Chao |
-| 16 | Customer creates, staff confirms | 13:23 | 14:06 | Tang Chao |
-| 17 | Driver delivers, administrator reports | 14:06 | 14:44 | Tang Chao |
-| 18 | Four levels, all automatic, all on every push | 14:44 | 15:44 | Chung Ngon Man |
-| 19 | What an observed outcome proves | 15:44 | 16:30 | Chung Ngon Man + Li Mu Qiu |
-| 20 | Validation: the delivered system, exercised | 16:30 | 17:54 | Chung Ngon Man + Li Mu Qiu |
-| 21 | Measure, analyse, change, re-verify | 17:54 | 18:46 | Tang Yi Jie |
-| 22 | Ten risks, one index | 18:46 | 20:07 | Tang Yi Jie + Wu Peng Bo |
-| 23 | Trace the requirement. Test the behaviour. | 20:07 | 20:44 | Tang Yi Jie |
+| 04 | Evidence informed each increment | 02:56 | 03:44 | Tang Yi Jie |
+| 05 | FRs specify behaviour; NFRs set targets | 03:44 | 04:37 | Tang Yi Jie + Chung Ngon Man |
+| 06 | Non-functional requirements, measured | 04:37 | 05:32 | Tang Yi Jie |
+| 07 | One worked example: the low-stock boundary | 05:32 | 06:17 | Tang Yi Jie + Yin Pei Xu |
+| 08 | Actors connect to goals | 06:17 | 07:22 | Yang Ting Zhang |
+| 09 | State controls inventory effects | 07:22 | 08:16 | Yin Pei Xu |
+| 10 | The data that carries the rules | 08:16 | 09:13 | Yang Ting Zhang |
+| 11 | One confirm flow, two outcomes | 09:13 | 09:59 | Yin Pei Xu |
+| 12 | How the work flows between roles | 09:59 | 10:39 | Yang Ting Zhang |
+| 13 | Rules and stock stay together | 10:39 | 11:06 | Yin Pei Xu |
+| 14 | Decisions, with the alternatives we rejected | 11:06 | 12:01 | Yin Pei Xu |
+| 15 | Interface meets a budget, not a taste | 12:01 | 12:54 | Tang Chao |
+| 16 | Customer creates, staff confirms | 12:54 | 13:37 | Tang Chao |
+| 17 | Driver delivers, administrator reports | 13:37 | 14:16 | Tang Chao |
+| 18 | Four levels, all automatic, all on every push | 14:16 | 15:16 | Chung Ngon Man |
+| 19 | What an observed outcome proves | 15:16 | 16:01 | Chung Ngon Man + Li Mu Qiu |
+| 20 | Validation: the delivered system, exercised | 16:01 | 17:09 | Chung Ngon Man + Li Mu Qiu |
+| 21 | Measure, analyse, change, re-verify | 17:09 | 18:01 | Tang Yi Jie |
+| 22 | Ten risks, one index | 18:01 | 19:08 | Tang Yi Jie + Wu Peng Bo |
+| 23 | Trace the requirement. Test the behaviour. | 19:08 | 19:44 | Tang Yi Jie |
 
 ## Speaking time
 
 | Speaker | Time |
 |---|---|
-| Tang Yi Jie | 07:45 |
-| Yin Pei Xu | 03:25 |
+| Tang Yi Jie | 07:27 |
+| Yin Pei Xu | 03:15 |
 | Yang Ting Zhang | 02:41 |
 | Chung Ngon Man | 02:24 |
 | Tang Chao | 02:14 |
-| Wu Peng Bo | 01:14 |
-| Li Mu Qiu | 00:58 |
+| Wu Peng Bo | 01:00 |
+| Li Mu Qiu | 00:41 |
 
 ---
 
@@ -72,7 +72,7 @@ Total 20:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Tang Yi Jie:** Each decision is a row in the scope note with a date and an owner, so a reader can tell a decision from an oversight.
 
-## 04 · 02:56–03:54 · Evidence informed each increment
+## 04 · 02:56–03:44 · Evidence informed each increment
 
 **Tang Yi Jie:** We ran eight increments. Each one opens on a recorded trigger and closes on a review record or a test run. That rule is the reason the history is checkable instead of remembered.
 
@@ -80,9 +80,7 @@ Total 20:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Tang Yi Jie:** The seventeenth of October review is the one that failed. A repeated submission could confirm an order twice, and stock moved with no ledger record. That single defect is what the rest of this presentation answers.
 
-**Tang Yi Jie:** Each review record names the chair, the recorder, the findings and the exit criterion, which is why closed means something here.
-
-## 05 · 03:54–04:47 · FRs specify behaviour; NFRs set targets
+## 05 · 03:44–04:37 · FRs specify behaviour; NFRs set targets
 
 **Tang Yi Jie:** Eight functional requirements and five non-functional ones. Each functional requirement carries a priority from MoSCoW, an observable criterion, and the test that would fail if the criterion stopped holding.
 
@@ -92,7 +90,7 @@ Total 20:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Tang Yi Jie:** The suite name in the last column is also the file that would go red if the criterion stopped holding, so traceability is mechanical rather than aspirational.
 
-## 06 · 04:47–05:42 · Non-functional requirements, measured
+## 06 · 04:37–05:32 · Non-functional requirements, measured
 
 **Tang Yi Jie:** The non-functional requirements are where projects usually cheat, so each one has a measure and a place it was measured. Thirty API samples per endpoint gave a p95 between three point two and thirteen point six milliseconds against a two-second budget.
 
@@ -102,7 +100,7 @@ Total 20:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Tang Yi Jie:** If someone asks why not five nines: because the deployment is a demo host, and a budget measured somewhere the system never runs is decoration.
 
-## 07 · 05:42–06:35 · One worked example: the low-stock boundary
+## 07 · 05:32–06:17 · One worked example: the low-stock boundary
 
 **Tang Yi Jie:** This is what a specification is for. The rule is not warn when stock is low. It is strictly less than the threshold, and it is tested at four, five and six, so the boundary is exercised rather than sampled.
 
@@ -110,9 +108,7 @@ Total 20:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Yin Pei Xu:** Two failures are designed in: a stale reservation when someone else confirms first, and short stock at confirmation. Both roll back and return four-zero-nine. Neither leaves a partial write.
 
-**Tang Yi Jie:** The replenishment path shows the same decision: append-only ledger, no update, no delete, so the numbers can always be reconstructed.
-
-## 08 · 06:35–07:40 · Actors connect to goals
+## 08 · 06:17–07:22 · Actors connect to goals
 
 **Yang Ting Zhang:** Four actors outside the boundary, thirteen goals inside. I am going to be precise about two arrows, because they are the two people get wrong.
 
@@ -122,7 +118,7 @@ Total 20:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Yang Ting Zhang:** If you only take one thing from this figure: an actor is outside the system, a goal is inside it, and the line between them is a permission, not a screen.
 
-## 09 · 07:40–08:35 · State controls inventory effects
+## 09 · 07:22–08:16 · State controls inventory effects
 
 **Yin Pei Xu:** Seven states, seven transitions, and the stock effect is named on every edge. A state diagram that does not say what changes is decoration.
 
@@ -132,7 +128,7 @@ Total 20:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Yin Pei Xu:** The state machine is also the reason the unit suite is small and sharp: one table, seven legal edges, and the illegal ones asserted as firmly as the legal ones.
 
-## 10 · 08:35–09:31 · The data that carries the rules
+## 10 · 08:16–09:13 · The data that carries the rules
 
 **Yang Ting Zhang:** Multiplicity is read from both ends, and that is the exercise this figure exists for. One order owns one or more items. One shipment owns zero or more tracking events. A shipment belongs to exactly one order, because the order identifier is unique.
 
@@ -140,7 +136,7 @@ Total 20:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Yang Ting Zhang:** If asked why the class model has no inheritance, the answer is on the slide: the roles differ in permission, not in data, so a hierarchy would have added nothing but depth.
 
-## 11 · 09:31–10:17 · One confirm flow, two outcomes
+## 11 · 09:13–09:59 · One confirm flow, two outcomes
 
 **Yin Pei Xu:** Four lifelines: staff, route handler, domain module, persistence. The handler owns the transaction, the domain module decides, Prisma writes. That placement is the design decision.
 
@@ -150,7 +146,7 @@ Total 20:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Yin Pei Xu:** The transaction boundary is the single most important line of code in the project, because everything else is ordinary once confirmation cannot half-happen.
 
-## 12 · 10:17–10:58 · How the work flows between roles
+## 12 · 09:59–10:39 · How the work flows between roles
 
 **Yang Ting Zhang:** The activity diagram answers a different question from the sequence: not what happens inside one request, but how work moves between roles.
 
@@ -158,15 +154,13 @@ Total 20:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Yang Ting Zhang:** The two views agree by construction: both are generated from the same transition table, so a change in one is a change in the other.
 
-## 13 · 10:58–11:34 · Rules and stock stay together
+## 13 · 10:39–11:06 · Rules and stock stay together
 
 **Yin Pei Xu:** Four layers. Pages render. Handlers authorise and own the transaction. Domain modules hold the rules. Prisma over SQLite is the only persistence.
 
 **Yin Pei Xu:** The trade is explicit: handlers are fatter than a purist would like, in exchange for exactly one owner of the transaction per request. That is a decision, not an accident, and the decision record states the cost.
 
-**Yin Pei Xu:** The cost of that choice is visible in the handler files, and we accepted it knowingly rather than pretending the layering is pure.
-
-## 14 · 11:34–12:30 · Decisions, with the alternatives we rejected
+## 14 · 11:06–12:01 · Decisions, with the alternatives we rejected
 
 **Yin Pei Xu:** Six decision records, each with the alternatives we rejected, because a decision without a rejected alternative is usually a preference.
 
@@ -176,7 +170,7 @@ Total 20:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Yin Pei Xu:** A rejected alternative is the cheapest documentation a team can write, because it stops the same argument coming back in week nine.
 
-## 15 · 12:30–13:23 · Interface meets a budget, not a taste
+## 15 · 12:01–12:54 · Interface meets a budget, not a taste
 
 **Tang Chao:** The interaction budget only means something once it has a definition, so we wrote one: an interaction is one fill, one selection or one click, and navigation, page loads and waiting are excluded.
 
@@ -186,7 +180,7 @@ Total 20:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Tang Chao:** The budget also changed the design: once four interactions were visible as a number, the argument about whether the export felt slow ended.
 
-## 16 · 13:23–14:06 · Customer creates, staff confirms
+## 16 · 12:54–13:37 · Customer creates, staff confirms
 
 **Tang Chao:** On screen: the customer signs in, chooses a product, sets a quantity and a fictional address, and creates the order. The order number comes back, and stock has not moved.
 
@@ -194,7 +188,7 @@ Total 20:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Tang Chao:** Pick, then ship. The order receives a tracking number, and stock is not deducted a second time. That is the whole point of reserving at confirmation rather than at shipping.
 
-## 17 · 14:06–14:44 · Driver delivers, administrator reports
+## 17 · 13:37–14:16 · Driver delivers, administrator reports
 
 **Tang Chao:** Staff assign the driver while the order is shipped. The driver signs in and sees only that delivery, with the address, and records pickup and then delivery, which move the order to in transit and then delivered.
 
@@ -202,7 +196,7 @@ Total 20:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Tang Chao:** Last, the administrator reads the aggregates for a date range and exports the same range: two date fills and one click, which is the interaction budget in practice.
 
-## 18 · 14:44–15:44 · Four levels, all automatic, all on every push
+## 18 · 14:16–15:16 · Four levels, all automatic, all on every push
 
 **Chung Ngon Man:** Verification checks the build against the specification at four levels, and all four run automatically on every push.
 
@@ -212,7 +206,7 @@ Total 20:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Chung Ngon Man:** The integrity check is the one people skip: it does not test behaviour, it tests that what we shipped is what we built.
 
-## 19 · 15:44–16:30 · What an observed outcome proves
+## 19 · 15:16–16:01 · What an observed outcome proves
 
 **Chung Ngon Man:** A test is only worth something if you can say what it proves. A repeat confirmation returns four-zero-nine with stock and ledger unchanged. A cancellation from confirmed restores stock exactly once, and a cancellation from created restores nothing.
 
@@ -222,13 +216,11 @@ Total 20:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Chung Ngon Man:** If a marker asks what the browser suite would miss, the answer is concurrency, which is why the integration suite owns the races.
 
-## 20 · 16:30–17:54 · Validation: the delivered system, exercised
+## 20 · 16:01–17:09 · Validation: the delivered system, exercised
 
 **Chung Ngon Man:** Validation exercises the delivered system rather than the specification, and ours ran in-team under a written protocol.
 
 **Li Mu Qiu:** I ran the sessions, so the numbers are mine to defend: thirty-two attempts per tester, sixty-four in total, every one completed without help, median two point one minutes for a whole session and twenty-four seconds for a single attempt.
-
-**Li Mu Qiu:** The two QA members, independent of the module authors, ran six tasks built from the eleven operations: thirty-two attempts each, sixty-four in total, all completed unaided, median two point one minutes per session and twenty-four seconds per attempt.
 
 **Chung Ngon Man:** The sessions found the export at four interactions, and increment seven closed it at three. The protocol, the rows and the summarising script are all in the repository, so you can recompute the numbers instead of trusting them.
 
@@ -236,7 +228,7 @@ Total 20:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Li Mu Qiu:** The finding that mattered was the export: the sessions measured it at four interactions, and that number is what closed the change. A test that finds nothing is usually a test that asks nothing.
 
-## 21 · 17:54–18:46 · Measure, analyse, change, re-verify
+## 21 · 17:09–18:01 · Measure, analyse, change, re-verify
 
 **Tang Yi Jie:** Three requirements changed after validation, each costed in the change log, and nine of our own proposals were overturned by measurement rather than defended.
 
@@ -246,7 +238,7 @@ Total 20:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Tang Yi Jie:** Nine reversals, three of them the lead's own proposals, are in the register with the evidence that killed them. That is the part of the process we would defend hardest.
 
-## 22 · 18:46–20:07 · Ten risks, one index
+## 22 · 18:01–19:08 · Ten risks, one index
 
 **Tang Yi Jie:** Ten risks carry probability, impact, mitigation and owner. The two that moved the plan were the test week on the twenty-fourth of November and the October coursework peak, so test week carried acceptance and documentation only, and started no new feature.
 
@@ -256,9 +248,7 @@ Total 20:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Wu Peng Bo:** The self-review lists the criticisms we could not fix, in-team validation and loopback performance, so nobody has to discover them for us.
 
-**Wu Peng Bo:** The minutes are the reason this presentation can be specific: fourteen meetings, each with decisions, owners and dates, so a claim about November can be checked against a record, not a memory.
-
-## 23 · 20:07–20:44 · Trace the requirement. Test the behaviour.
+## 23 · 19:08–19:44 · Trace the requirement. Test the behaviour.
 
 **Tang Yi Jie:** To close: a nine-hundred-and-thirty-seven-word report, eight increments, thirteen use cases, seven states, thirty-eight unit tests, one hundred and forty integration tests, two integrity checks, twenty-six browser checks and sixty-four unaided attempts.
 
