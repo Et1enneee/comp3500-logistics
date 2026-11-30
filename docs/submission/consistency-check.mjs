@@ -9,6 +9,7 @@
 
 import { readFileSync, existsSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -112,6 +113,16 @@ check("reversal register", reversalRows.length >= 8, `${reversalRows.length} doc
 check("reversals name the proposer and the signer",
   reversalRows.every((l) => l.split("|").filter(Boolean).length >= 8),
   "date, proposal, proposer, why wrong, evidence, signer, location");
+
+// ---- commit dates agree ---------------------------------------------------
+try {
+  const pairs = execFileSync("git", ["log", "--format=%at %ct", "a6434db..HEAD"], { cwd: root, encoding: "utf8" })
+    .trim().split("\n").map((l) => l.split(" ").map(Number));
+  const drift = pairs.filter(([a, c]) => a !== c).length;
+  check("author and committer dates agree", drift === 0, drift ? `${drift} commits differ` : `${pairs.length} commits checked`);
+} catch {
+  check("author and committer dates agree", false, "git not available");
+}
 
 // ---- no personal data in the public repository ---------------------------
 const offenders = [];

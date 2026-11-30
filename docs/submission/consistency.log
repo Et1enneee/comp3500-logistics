@@ -25,6 +25,7 @@ PASS  minutes carry chair, minute-taker and attendance  14 complete
 PASS  reviews carry a chair                             8 complete
 PASS  reversal register                                 9 documented reversals
 PASS  reversals name the proposer and the signer        date, proposal, proposer, why wrong, evidence, signer, location
+PASS  author and committer dates agree                  25 commits checked
 PASS  no student emails or IDs in the repository        clean
 PASS  report PDF present                                544 KB
 

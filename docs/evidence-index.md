@@ -17,6 +17,7 @@ Every claim in the final report points here. Each row names the artefact, the cl
 | Git workflow and change control | Branch, review, requirement-ID and change-request rules | [`logistics/docs/process/git-workflow.md`](../logistics/docs/process/git-workflow.md), [`change-control.md`](../logistics/docs/process/change-control.md) |
 | Contributions and sign-off | Author, reviewer and approval for every artefact | [`docs/process/contributions.md`](process/contributions.md) |
 | Reversal register | Nine proposals we made and then overturned, with the evidence and the signer | [`logistics/docs/process/reversals.md`](../logistics/docs/process/reversals.md) |
+| Incident reports | Failures with root cause, impact, repair and residual risk | [`evidence/incident-reports/`](../evidence/incident-reports/) |
 | Change log | Requirement changes with date and disposition | [`logistics/CHANGELOG.md`](../logistics/CHANGELOG.md) |
 
 ## 2. Requirements and models
@@ -62,6 +63,7 @@ Every claim in the final report points here. Each row names the artefact, the cl
 | Word gate | Counts body words, figures and captions excluded | `sh docs/submission/wordcount.sh` |
 | Submission gate | Recounts words, resolves links, checks the PDF digest | `node docs/submission/gate.mjs` |
 | Consistency audit | Documents, logs, signatures and the report agree; no student data in the repository | `node docs/submission/consistency-check.mjs` |
+| History audit | Every commit's manifest, PDF digest and date pair verify | `node docs/submission/history-audit.mjs` |
 | Recorded presentation | Script with segment timings and the demo sequence | [`docs/submission/video-script.md`](submission/video-script.md) |
 
 ## Reproducing the evidence
@@ -76,6 +78,7 @@ npm run lint && npm run build
 # submission artefacts
 node docs/submission/gate.mjs
 node docs/submission/consistency-check.mjs
+node docs/submission/history-audit.mjs
 sh docs/submission/wordcount.sh
 python3 docs/submission/render-report.py
 node docs/user-test/summarise.mjs docs/user-test/sessions.csv

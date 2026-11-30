@@ -28,7 +28,7 @@ An increment opens on a trigger and closes on a review record or test run, leavi
 
 ## 3. Requirements
 
-Elicitation used the testers as proxy users; the SRS stated verifiable criteria; the October review validated them; the change log managed them. Each requirement carries a priority, a criterion and its test, so Table B is the traceability spine ([traceability](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/traceability.md)).
+Elicitation used the testers as proxies; the SRS stated verifiable criteria; the October review validated them; the change log managed them. Each requirement carries a priority, a criterion and its test, so Table B is the traceability spine ([traceability](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/traceability.md)).
 
 **Table B. Requirements**
 
@@ -45,7 +45,7 @@ Elicitation used the testers as proxy users; the SRS stated verifiable criteria;
 
 NFR-01 Must — API p95 ≤ 2 s, first paint p95 ≤ 3 s, demo host, 30 samples ([measured](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/evidence/performance.json) 3.2–13.6 ms, 64–96 ms).
 
-NFR-02 Must — every commit green on unit, integration and browser runs.
+NFR-02 Must — every push to main green on unit, integration and browser runs; every commit's manifest verifies.
 
 NFR-03 Must — address readable only by the assigned driver.
 
@@ -85,7 +85,7 @@ Pages render, handlers authorise and own the transaction, domain modules hold th
 
 ## 6. Verification
 
-Four levels check the build against §3: 38 unit tests, 140 integration tests, 2 integrity checks, 26 browser acceptance checks. Tests are state-transition based: one table yields legal and illegal edges. Integrity guards configuration: the packaged submission's SHA-256 manifest must match source, and the reset requires `RESET_DEMO_DATA=YES` ([integrity](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/tests/integrity.check.mjs)).
+Four levels check the build: 38 unit tests, 140 integration tests, 2 integrity checks, 26 browser acceptance checks. Tests are state-transition based: one table yields legal and illegal edges. Integrity guards configuration: the packaged submission's SHA-256 manifest must match source, and the reset requires `RESET_DEMO_DATA=YES` ([integrity](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/tests/integrity.check.mjs)).
 
 ## 7. Validation
 

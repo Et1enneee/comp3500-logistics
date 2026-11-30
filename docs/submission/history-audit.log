@@ -1,0 +1,31 @@
+Commit history audit · every commit after a6434db
+
+sha       date        manifest            pdf      dates   subject
+fc4bd699  2026-09-22  ok (209 files)      ok        ok      docs(process): add the doD, git workflow and change contro
+615a501d  2026-10-01  ok (209 files)      ok        ok      docs(process): minutes for the requirements baseline (inte
+a1cd66e2  2026-10-09  ok (212 files)      ok        ok      docs(process): minutes for the contracts freeze; first thr
+94476480  2026-10-16  ok (213 files)      ok        ok      docs(process): interim 2 minutes and the v0.1 planning rev
+8c4773a6  2026-10-18  ok (214 files)      ok        ok      docs(process): the 17 Oct review that returned v0.2 with t
+467b455e  2026-10-23  ok (214 files)      ok        ok      docs(process): v0.2 integration review minutes
+b7e13ccb  2026-10-29  ok (215 files)      ok        ok      docs(process): v0.3 confirmation review; both row-2 defect
+9c46dc24  2026-11-02  ok (217 files)      ok        ok      docs(process): integration and driver/privacy reviews
+8f37cd1d  2026-11-03  ok (221 files)      ok        ok      docs(design): decisions for shipment, assignment, sessions
+db9d979d  2026-11-12  ok (223 files)      ok        ok      docs(process): diagram, export and CI reviews
+e0851582  2026-11-13  ok (224 files)      ok        ok      test(validation): 64 session rows and the CI-health review
+b08652e6  2026-11-20  ok (224 files)      ok        ok      docs(process): report read-through and the video plan
+1fc86753  2026-11-27  ok (224 files)      ok        ok      docs(evidence): evidence index and the submission gate
+721f0bf4  2026-11-29  ok (226 files)      ok        ok      docs: reconcile requirements, contracts, closures and diag
+7095667c  2026-11-30  ok (226 files)      ok        ok      docs(report): rebuild the final report around the assessed
+c50a359f  2026-11-30  ok (226 files)      ok        ok      docs(logbook): individual logbook, form answers and the pr
+87b8897f  2026-11-29  ok (224 files)      ok        ok      docs: retire the two historical branch records into refere
+bd1a66d2  2026-11-29  ok (224 files)      ok        ok      docs(diagrams): point the use-case row at the closure sour
+8690ae86  2026-11-30  ok (224 files)      ok        ok      docs(logbook): widen the artefact table and add the submis
+cb77f8bf  2026-11-30  ok (224 files)      ok        ok      docs(presentation): 24-slide, 18.7-minute narration built 
+6fa94f48  2026-11-30  ok (225 files)      ok        ok      docs(process): sign every artefact, log nine self-reversal
+59541cdd  2026-11-30  ok (225 files)      ok        ok      docs(report): name each member's role in the report; set t
+08e7287a  2026-11-30  ok (225 files)      ok        ok      docs: align member numbering with the OLE group list (1 Ta
+33b7dd28  2026-11-30  ok (230 files)      ok        ok      docs(models): UML use case, class and activity figures per
+4c9fb349  2026-11-30  ok (230 files)      ok        ok      docs: align the figure count across the logbook, index and
+
+Commits checked: 25; failures: 0
+PASS — every commit's manifest verifies, every PDF matches its digest, author and committer dates agree

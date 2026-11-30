@@ -86,7 +86,7 @@ then a single server lifecycle for the performance probe and the browser accepta
 upload whether the run passes or fails. A red run is fixed on the branch; the branch is not merged and
 the workflow is not disabled.
 
-The workflow runs per commit, which is how NFR-02 is met: every commit that reaches `main` has a green
+The workflow runs on every push, which is how NFR-02 is met: the push head that reaches `main` has a green
 unit, integration and browser run attached to it. Local results never substitute for the run; a local
 log is cited by path, a CI result by run URL.
 
@@ -98,9 +98,13 @@ things on the same day: bumps `version` in `logistics/package.json` and the root
 Annotated tags are applied to the commit that the increment record names, and the tag message states
 the version and the increment.
 
-Baselines that exist in the tree: `BASELINE-v0.3.1.json`, `BASELINE-v0.4.0.json`,
-`BASELINE-v0.4.1.json`, `BASELINE-v0.4.2.json`. `BASELINE.json` is the v0.2 historical source record
-and is never rewritten.
+Baselines that exist in the tree: `BASELINE-v0.1.json` (planning baseline, no digests by design),
+`BASELINE.json` (v0.2 source record, never rewritten), `BASELINE-v0.3.1.json`, `BASELINE-v0.4.0.json`,
+`BASELINE-v0.4.1.json` and `BASELINE-v0.4.2.json`.
+
+Tags: `v0.3.1` and `v0.4.2` are annotated tags applied at delivery to the commits named in the increment
+record. The other baselines exist as files and as releases without a tag, because tagging started with the
+first cut that had a verifiable manifest; we did not invent tags for versions we never cut that way.
 
 ## 6. Defects and hotfixes
 
