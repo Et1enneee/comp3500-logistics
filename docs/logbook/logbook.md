@@ -8,7 +8,7 @@
 
 **Group 42:** Tang Yi Jie, Yin Pei Xu, Tang Chao, Yang Ting Zhang, Wu Peng Bo, Chung Ngon Man, Li Mu Qiu
 
-**Contents:** 1 What I did · 2 Timeline · 3 Meeting records (fourteen) · 4 Contribution to the project · 5 Contribution to the report · 6 Contribution to the presentation · 7 Challenges · 8 What I believe about software engineering · 9 Working with the group · 10 Use of generative AI · 11 Evidence index
+**Contents:** 1 What I did · 2 Timeline · 3 Interim submissions · 4 Meeting records (fourteen) · 5 Contribution to the project · 6 Contribution to the report · 7 Contribution to the presentation · 8 Challenges · 9 What I believe about software engineering · 10 Working with the group · 11 Use of generative AI · 12 Evidence index
 
 <!-- pagebreak -->
 
@@ -17,7 +17,8 @@
 | Item | Record |
 |---|---|
 | My role | Group leader, Scrum Master, requirements lead, lead developer |
-| Meetings recorded | 14 (18 Sep – 30 Nov 2026), agenda, decisions and actions in §3 |
+| Meetings recorded | 14 (18 Sep – 30 Nov 2026), agenda, decisions and actions in §4 |
+| Interim submissions | 4 checkpoints (30 Sep, 15 Oct, 30 Oct, 15 Nov) in §3 |
 | Increments I closed | 8 (v0.1 → v0.4.2), register in §2 and `logistics/docs/process/increments.md` |
 | Code I own | `lib/constants.ts` lifecycle table, `lib/order-api.ts` confirmation boundary, `tests/orders.integration.ts`, `tests/integrity.check.mjs` |
 | Documents I own | SRS baseline, contracts, five ADRs, report, video script, submission gate |
@@ -58,7 +59,18 @@ I led a seven-person team from topic choice on 18 September to submission on 8 D
 | 26 Nov | M13 final read-through | Full verification rerun, logbook review |
 | 30 Nov | M14 submission dry run | PDF, links, digests and form answers checked |
 
-## 3. Meeting records
+## 3. Interim submissions
+
+| Checkpoint | Submitted | What I did for it | Evidence |
+|---|---|---|---|
+| 30 Sep | SRS baseline v0.1 and the group topic form | Chaired the requirements baseline meeting, consolidated the discussion into eight functional and five non-functional requirements, forced every candidate through MoSCoW, and closed each item with an acceptance criterion and a test owner | minutes M3; `requirements/srs.md`; `traceability.md` |
+| 15 Oct | Interim progress report 2 | Re-scoped v0.2 after the test-week risk, set the evidence convention (commit, Node version and exit code in every log), and scheduled the 17 October requirements review | minutes M5; `process/risks.md` |
+| 30 Oct | v0.3.1 baseline with the confirmation fix | Reproduced the two defects found on 17 October, wrote the failing cases first, specified the transaction boundary that closed them, and cut the baseline with its manifest | minutes M7; review 03; `tests/orders.integration.ts` |
+| 15 Nov | Report v1 and the presentation outline | Read the draft aloud with the team, enforced the 1000-word rule with a script rather than by eye, rewrote the five claims that named no artefact, and fixed the talk around one order workflow | minutes M11; `wordcount.sh`; `submission/report.md` |
+
+Between 31 October and 15 November the report, the evidence review and the presentation ran in parallel with the last two increments. I checked every claim in the draft against the system and the recorded runs, and structured the talk as the journey from requirement to design, implementation, test and change, using a single order as the thread. The same weeks carried Assignment 1's client-and-engineering role-play, which is separate coursework but ran against the same weekly stand-up rhythm.
+
+## 4. Meeting records
 
 ### M1 · 18 September 2026 — Formation and topic choice
 
@@ -172,7 +184,7 @@ I led a seven-person team from topic choice on 18 September to submission on 8 D
 
 **My contribution.** I performed the dry run, recorded the digest, drafted the form answers for my own submission, and confirmed the repository state that the report cites. I also fixed the last inconsistency found in the dry run: a table that named a suite count the code did not have.
 
-## 4. Contribution to the project
+## 5. Contribution to the project
 
 | Artefact | What I did | Where it lives |
 |---|---|---|
@@ -187,15 +199,15 @@ I led a seven-person team from topic choice on 18 September to submission on 8 D
 | Report and gate | Wrote the report and the submission gate that counts words and resolves links | `docs/submission/` |
 | Meetings and risks | Chaired twelve meetings; kept the risk register with Yang Ting Zhang | `docs/process/meetings/`, `logistics/docs/process/risks.md` |
 
-## 5. Contribution to the report
+## 6. Contribution to the report
 
 I owned the report end to end: structure, drafting, evidence and production. I fixed the ten-section structure around the assessed concepts — process, requirements, models, architecture, implementation, verification, validation, evolution, risk, evidence — and wrote §1–§3 and §8 myself. I built the word-count gate and the renderer, which turns the Markdown source into the submitted PDF with live links and every figure regenerated from the repository. I also enforced the rule that no claim appears in the report without a path, a date or a count: the five claims that failed that test on 15 November were rewritten the same day.
 
-## 6. Contribution to the presentation
+## 7. Contribution to the presentation
 
 I wrote the twenty-minute shooting script, fixed the eight-segment structure the rubric asks for, and set the demo sequence across the four roles: customer creates, staff confirms and ships, driver delivers, administrator reports and exports. I ran the rehearsal on 9 November and cut the over-long process segment. I also set the rule that the video shows only what the repository can prove, so every number spoken on camera is traceable to a log or a test file.
 
-## 7. Challenges
+## 8. Challenges
 
 **The baseline was not one baseline.** In the first three weeks, three working copies disagreed about when stock moved: one deducted at order creation, one at confirmation, one at shipping. Nobody was careless; the contract simply had not been written down. The fix was not a meeting but an artefact — one transition table in `lib/constants.ts` that code and tests both read, and the rule that an interface change ships in the same commit as its contract. That is the difference between a decision and a document.
 
@@ -205,7 +217,7 @@ I wrote the twenty-minute shooting script, fixed the eight-segment structure the
 
 **Three hundred words over.** The first report draft was 1,300 words and every sentence felt necessary. Cutting it meant deciding what the report is for: evidence, not narrative. The word gate made the argument concrete — figures excluded, everything else counted — and the report ended at 937 words with more evidence in it than the draft had at 1,300.
 
-## 8. What I now believe about software engineering
+## 9. What I now believe about software engineering
 
 **A process is what leaves a trace.** Before this project I thought a process was a Gantt chart. Now I think it is the set of artefacts that survive the week: the review record, the failing test, the log with its commit and exit code, the baseline digest. When an increment closed on a test run rather than a feeling, the team could move on without an argument, and when it closed on a feeling, we argued again two weeks later.
 
@@ -217,13 +229,13 @@ I wrote the twenty-minute shooting script, fixed the eight-segment structure the
 
 **Change is normal and should be costed.** Three requirements changed after validation. Each change was estimated, recorded and either accepted or rejected on evidence — the combined export control was rejected because it still measured four interactions. Treating change as normal made it cheap; treating it as failure would have made it secret.
 
-## 9. Working with the group
+## 10. Working with the group
 
 Seven people, six time zones of timetable and one repository. What worked was making the artefact the source of truth: a decision that was not in a minute did not exist, and a claim that was not in a test was an opinion. What needed work was my own tendency to fix things myself rather than hand them over — the confirmation boundary is a good example, where I wrote the failing test and then had to stop and let its owner implement it.
 
 The team was strongest where the work was concrete. Chung Ngon Man and Li Mu Qiu turned every requirement into a scenario and ran 64 unaided attempts without a single blocked task; Yin Pei Xu's implementation of the transaction survived every later increment unchanged; Yang Ting Zhang's diagrams were the reason the marker's critique could be answered in four days. Wu Peng Bo kept the minutes to a standard I could hand to a stranger. Tang Chao carried the interface work that made the interaction budget measurable.
 
-## 10. Use of generative AI
+## 11. Use of generative AI
 
 I used AI assistance in three ways and recorded it here because the course asks for it explicitly.
 
@@ -233,7 +245,7 @@ I used AI assistance in three ways and recorded it here because the course asks 
 
 No AI tool had access to the repository's credentials, and no generated text was submitted without being read against the code it describes.
 
-## 11. Evidence index
+## 12. Evidence index
 
 | Claim in this logbook | Evidence |
 |---|---|

@@ -57,7 +57,10 @@ def inline(s: str) -> str:
 
 def make_table(rows):
     ncol = len(rows[0])
-    if ncol == 2:
+    head = rows[0][0].strip().lower()
+    if head == "checkpoint":
+        widths = [0.12, 0.22, 0.46, 0.20]
+    elif ncol == 2:
         widths = [0.30, 0.70]
     elif ncol == 3:
         widths = [0.24, 0.44, 0.32]
