@@ -23,7 +23,7 @@ One placeholder remains before submitting: `[VIDEO_URL]`. Member numbers below f
 
 ## 4. Main challenges (396 characters)
 
-> Three baselines disagreed on when stock moved, so I put the lifecycle in one table that code and tests read. On 17 Oct a repeat submission could confirm twice; my first fix guarded the button, which is wrong, so the guard moved into the transaction. Test week collided with Assignment 1 and we shed non-Must cards openly. The report began at 1,300 words and ended at 949: evidence, not narrative.
+> Three baselines disagreed on when stock moved, so I put the lifecycle in one table that code and tests read. On 17 Oct a repeat submission could confirm twice; my first fix guarded the button, which is wrong, so the guard moved into the transaction. Test week collided with Assignment 1 and we shed non-Must cards openly. The report began at 1,300 words and ended at 937: evidence, not narrative.
 
 ## 5. Feelings and beliefs about software engineering (379 characters)
 

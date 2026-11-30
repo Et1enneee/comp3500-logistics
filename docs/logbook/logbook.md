@@ -203,7 +203,7 @@ I wrote the twenty-minute shooting script, fixed the eight-segment structure the
 
 **Test week arrived on schedule.** Two members were inside the Assignment 1 peak while the confirmation increment was open. Load shedding kept the Must chain green, but it cost the nice-to-have cards, and I had to say so in the meeting rather than absorb it silently.
 
-**Three hundred words over.** The first report draft was 1,300 words and every sentence felt necessary. Cutting it meant deciding what the report is for: evidence, not narrative. The word gate made the argument concrete — figures excluded, everything else counted — and the report ended at 949 words with more evidence in it than the draft had at 1,300.
+**Three hundred words over.** The first report draft was 1,300 words and every sentence felt necessary. Cutting it meant deciding what the report is for: evidence, not narrative. The word gate made the argument concrete — figures excluded, everything else counted — and the report ended at 937 words with more evidence in it than the draft had at 1,300.
 
 ## 8. What I now believe about software engineering
 
@@ -244,4 +244,4 @@ No AI tool had access to the repository's credentials, and no generated text was
 | 64 unaided attempts, median 2.1 minutes per session | `docs/user-test/sessions.csv`, `logistics/evidence/user-validation.md` |
 | Risk register with ten risks and owners | `logistics/docs/process/risks.md` |
 | Six decision records with rejected alternatives | `logistics/docs/design/adr/` |
-| Report at 949 words with live links | `docs/submission/report.md`, `docs/submission/report.pdf` |
+| Report at 937 words with live links | `docs/submission/report.md`, `docs/submission/report.pdf` |
