@@ -68,7 +68,7 @@ check("figure sources resolve", missingFigures.length === 0 && figureUrls.length
 const claims = [
   ["38 unit", /38 unit tests/],
   ["140 integration", /140 integration tests/],
-  ["26 browser", /26 browser acceptance checks/],
+  ["26 browser", /26 (Playwright )?browser acceptance checks/],
   ["2 integrity", /2 integrity checks/],
   ["64 attempts", /64 (in )?total/],
   ["2.1 minutes", /median 2\.1 minutes/],

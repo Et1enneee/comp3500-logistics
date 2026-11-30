@@ -65,7 +65,7 @@ Figures 1 to 6 are the six views the course asks for: use case (actors outside, 
 
 ![Class diagram](https://raw.githubusercontent.com/Et1enneee/comp3500-logistics/main/logistics/docs/diagrams/class-diagram.svg)
 
-*Figure 3. Class diagram: association, multiplicity, composition.*
+*Figure 3. Class diagram: associations, multiplicity.*
 
 ![Confirmation sequence](https://raw.githubusercontent.com/Et1enneee/comp3500-logistics/main/logistics/docs/diagrams/sequence-diagram.svg)
 
@@ -85,7 +85,7 @@ Pages render, handlers authorise and own the transaction, domains hold the rules
 
 ## 6. Verification
 
-Four levels check the build: 38 unit tests, 140 integration tests, 2 integrity checks, 26 browser acceptance checks. Tests are state-transition based: one table yields legal and illegal edges. Integrity guards configuration: the packaged submission's SHA-256 manifest must match source, and the reset requires `RESET_DEMO_DATA=YES` ([integrity](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/tests/integrity.check.mjs)).
+Four levels run automatically: 38 unit tests, 140 integration tests, 2 integrity checks, 26 Playwright browser acceptance checks. Tests are state-transition based: one table yields legal and illegal edges. Integrity guards configuration: the packaged submission's SHA-256 manifest must match source, and the reset requires `RESET_DEMO_DATA=YES` ([integrity](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/tests/integrity.check.mjs)).
 
 ## 7. Validation
 
