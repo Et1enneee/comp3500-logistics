@@ -26,6 +26,7 @@ cb77f8bf  2026-11-30  ok (224 files)      ok        ok      docs(presentation): 
 08e7287a  2026-11-30  ok (225 files)      ok        ok      docs: align member numbering with the OLE group list (1 Ta
 33b7dd28  2026-11-30  ok (230 files)      ok        ok      docs(models): UML use case, class and activity figures per
 4c9fb349  2026-11-30  ok (230 files)      ok        ok      docs: align the figure count across the logbook, index and
+363d2f11  2026-11-30  ok (230 files)      ok        ok      docs(process): publish the manifest-gate incident, restate
 
-Commits checked: 25; failures: 0
+Commits checked: 26; failures: 0
 PASS — every commit's manifest verifies, every PDF matches its digest, author and committer dates agree

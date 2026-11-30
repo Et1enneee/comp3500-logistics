@@ -158,7 +158,7 @@ SLIDES = [
                   "NFR-03 least privilege: address only to the assigned driver",
                   "NFR-04 interaction budget: three interactions per core operation"],
          say="""Eight functional requirements and five non-functional requirements. Each functional requirement has a priority, an observable criterion and the test that checks it, so the requirements table is also our traceability matrix.
-         The non-functional requirements are where projects usually cheat, so we made them measurable. Performance gives a budget on the demo host: two seconds for the API, three for the first paint, thirty samples per endpoint. CI says every commit ends green. Least privilege says the delivery address is readable only by the assigned driver. And the interaction budget allows three interactions per core operation, where one interaction is one fill, one selection or one click, and navigation does not count."""),
+         The non-functional requirements are where projects usually cheat, so we made them measurable. Performance gives a budget on the demo host: two seconds for the API, three for the first paint, thirty samples per endpoint. CI is green at every push to main, and every commit's manifest verifies. Least privilege says the delivery address is readable only by the assigned driver. And the interaction budget allows three interactions per core operation, where one interaction is one fill, one selection or one click, and navigation does not count."""),
 
     dict(kicker="Requirements", title="Four activities, not one document",
          bullets=["Elicitation: journeys written in pairs, testers as proxy users",
