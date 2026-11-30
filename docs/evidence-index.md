@@ -29,7 +29,8 @@ Every claim in the final report points here. Each row names the artefact, the cl
 | Acceptance scenarios | Given/When/Then scenarios per requirement | [`logistics/docs/acceptance.md`](../logistics/docs/acceptance.md) |
 | Contracts | State machine, API envelope, data model, glossary | [`logistics/docs/contracts/`](../logistics/docs/contracts/) |
 | Decision records | Six ADRs with context, decision, consequences and rejected alternatives | [`logistics/docs/design/adr/`](../logistics/docs/design/adr/) |
-| Figures | Use case, state machine, class, sequence, activity, layering — sources in `logistics/docs/diagrams/` | [`logistics/docs/diagrams/`](../logistics/docs/diagrams/), [`docs/submission/figures/`](submission/figures/) |
+| Figures | Use case, state machine, class, sequence, activity, layering — sources in `logistics/docs/diagrams/` |
+| Walkthrough captures | Nine screenshots of the running application with numbered callouts | [`docs/submission/figures/png/shots/`](submission/figures/png/shots/) | [`logistics/docs/diagrams/`](../logistics/docs/diagrams/), [`docs/submission/figures/`](submission/figures/) |
 
 ## 3. Verification
 

@@ -131,19 +131,19 @@ slide("15 / Interface", "Interface meets a budget, not a taste",
        ("Tang Chao", "The old filter-then-export path measured four, and a combined control we proposed measured four as well, so we rejected our own idea and shipped the direct export.")])
 
 
-slide("16 / Live walkthrough", "Customer creates, staff confirms",
-      ["Order created: stock unchanged", "Confirmed: stock down, ledger row", "Repeat confirm: 409", "Ship: one tracking number"],
-      [("Tang Chao", "On screen: the customer signs in, chooses a product, sets a quantity and a fictional address, and creates the order. The order number comes back, and stock has not moved."),
-       ("Tang Chao", "Now staff confirm it. Stock drops, and a ledger row appears with a negative delta. I confirm again, and the system answers four-zero-nine with stock and ledger untouched, which is the same rule the sequence diagram drew."),
-       ("Tang Chao", "Pick, then ship. The order receives a tracking number, and stock is not deducted a second time. That is the whole point of reserving at confirmation rather than at shipping.")],
-      fig="shot-confirmed.png", caption="Order confirmed: status, stock effect and ledger row.", chips=["FR-02", "FR-04"])
+slide("16 / Walkthrough · customer", "The order form, and what the server decides",
+      ["Quantity per line, one address", "Total is calculated server-side", "Stock unchanged until confirmation"],
+      [("Tang Chao", "This is the customer screen, unedited, captured from the running application. Three things are worth pointing at."),
+       ("Tang Chao", "One: quantity is per line, and the line only exists once a quantity is positive. Two: the delivery address is visible to the customer and the assigned driver, and to nobody else, which is the rule the next slide enforces server-side."),
+       ("Tang Chao", "Three: the total in the corner is recalculated on the server at submission time, so what the customer sees and what the database stores cannot drift apart. Placing the order moves no stock; confirmation does.")],
+      fig="shots/a1-customer-form-annotated.png", caption="Customer screen: quantity per line, address, server-calculated total.", chips=["FR-01", "NFR-03"])
 
-slide("17 / Live walkthrough", "Driver delivers, administrator reports",
-      ["Driver sees only assigned work", "Pickup, then delivery", "Address disappears for staff", "CSV in two fills and one click"],
-      [("Tang Chao", "Staff assign the driver while the order is shipped. The driver signs in and sees only that delivery, with the address, and records pickup and then delivery, which move the order to in transit and then delivered."),
-       ("Tang Chao", "Back as staff, the address is gone from the response, because least privilege is enforced server-side, not hidden in the template."),
-       ("Tang Chao", "Last, the administrator reads the aggregates for a date range and exports the same range: two date fills and one click, which is the interaction budget in practice.")],
-      fig="shot-delivered.png", caption="Delivered: tracking events in order.", chips=["FR-08", "NFR-03", "NFR-04"])
+slide("17 / Walkthrough · staff, driver, administrator", "One order, three more roles",
+      ["Confirm: reservation plus ledger row", "Queue filtered by status", "Driver sees assigned work only", "CSV: two fills, one click"],
+      [("Tang Chao", "Top left: the staff view of the same order, with exactly one confirm step and a cancel that is only legal before picking. The rule line under the buttons is the contract in one sentence."),
+       ("Tang Chao", "Top right: the workbench, filtered by status, so a staff member works a queue rather than a search box. Bottom left: the driver sees only the delivery assigned to them, with the address and the tracking number, and nothing else in the system."),
+       ("Tang Chao", "Bottom right: the administrator reads aggregates for a date range and exports the same range as a CSV, two date fills and one click. Four roles, one order, and each screen shows only what that role may see.")],
+      fig="shots/f1-four-roles.png", caption="Staff detail, staff queue, driver tasks, administrator reports — captured from the running app.", chips=["FR-02", "FR-08", "NFR-04"])
 
 slide("18 / Verification", "Four levels, all automatic, all on every push",
       ["38 unit", "140 integration", "2 integrity", "26 browser checks"],

@@ -1,6 +1,6 @@
 # Recording script — Group 42
 
-Total 19:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
+Total 19:56 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 | # | Slide | Start | End | Speaker |
 |---|---|---|---|---|
@@ -19,14 +19,14 @@ Total 19:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 | 13 | Rules and stock stay together | 10:39 | 11:06 | Yin Pei Xu |
 | 14 | Decisions, with the alternatives we rejected | 11:06 | 12:01 | Yin Pei Xu |
 | 15 | Interface meets a budget, not a taste | 12:01 | 12:54 | Tang Chao |
-| 16 | Customer creates, staff confirms | 12:54 | 13:37 | Tang Chao |
-| 17 | Driver delivers, administrator reports | 13:37 | 14:16 | Tang Chao |
-| 18 | Four levels, all automatic, all on every push | 14:16 | 15:16 | Chung Ngon Man |
-| 19 | What an observed outcome proves | 15:16 | 16:01 | Chung Ngon Man + Li Mu Qiu |
-| 20 | Validation: the delivered system, exercised | 16:01 | 17:09 | Chung Ngon Man + Li Mu Qiu |
-| 21 | Measure, analyse, change, re-verify | 17:09 | 18:01 | Tang Yi Jie |
-| 22 | Ten risks, one index | 18:01 | 19:08 | Tang Yi Jie + Wu Peng Bo |
-| 23 | Trace the requirement. Test the behaviour. | 19:08 | 19:44 | Tang Yi Jie |
+| 16 | The order form, and what the server decides | 12:54 | 13:35 | Tang Chao |
+| 17 | One order, three more roles | 13:35 | 14:27 | Tang Chao |
+| 18 | Four levels, all automatic, all on every push | 14:27 | 15:27 | Chung Ngon Man |
+| 19 | What an observed outcome proves | 15:27 | 16:13 | Chung Ngon Man + Li Mu Qiu |
+| 20 | Validation: the delivered system, exercised | 16:13 | 17:20 | Chung Ngon Man + Li Mu Qiu |
+| 21 | Measure, analyse, change, re-verify | 17:20 | 18:12 | Tang Yi Jie |
+| 22 | Ten risks, one index | 18:12 | 19:19 | Tang Yi Jie + Wu Peng Bo |
+| 23 | Trace the requirement. Test the behaviour. | 19:19 | 19:56 | Tang Yi Jie |
 
 ## Speaking time
 
@@ -35,8 +35,8 @@ Total 19:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 | Tang Yi Jie | 07:27 |
 | Yin Pei Xu | 03:15 |
 | Yang Ting Zhang | 02:41 |
+| Tang Chao | 02:25 |
 | Chung Ngon Man | 02:24 |
-| Tang Chao | 02:14 |
 | Wu Peng Bo | 01:00 |
 | Li Mu Qiu | 00:41 |
 
@@ -180,23 +180,23 @@ Total 19:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Tang Chao:** The budget also changed the design: once four interactions were visible as a number, the argument about whether the export felt slow ended.
 
-## 16 · 12:54–13:37 · Customer creates, staff confirms
+## 16 · 12:54–13:35 · The order form, and what the server decides
 
-**Tang Chao:** On screen: the customer signs in, chooses a product, sets a quantity and a fictional address, and creates the order. The order number comes back, and stock has not moved.
+**Tang Chao:** This is the customer screen, unedited, captured from the running application. Three things are worth pointing at.
 
-**Tang Chao:** Now staff confirm it. Stock drops, and a ledger row appears with a negative delta. I confirm again, and the system answers four-zero-nine with stock and ledger untouched, which is the same rule the sequence diagram drew.
+**Tang Chao:** One: quantity is per line, and the line only exists once a quantity is positive. Two: the delivery address is visible to the customer and the assigned driver, and to nobody else, which is the rule the next slide enforces server-side.
 
-**Tang Chao:** Pick, then ship. The order receives a tracking number, and stock is not deducted a second time. That is the whole point of reserving at confirmation rather than at shipping.
+**Tang Chao:** Three: the total in the corner is recalculated on the server at submission time, so what the customer sees and what the database stores cannot drift apart. Placing the order moves no stock; confirmation does.
 
-## 17 · 13:37–14:16 · Driver delivers, administrator reports
+## 17 · 13:35–14:27 · One order, three more roles
 
-**Tang Chao:** Staff assign the driver while the order is shipped. The driver signs in and sees only that delivery, with the address, and records pickup and then delivery, which move the order to in transit and then delivered.
+**Tang Chao:** Top left: the staff view of the same order, with exactly one confirm step and a cancel that is only legal before picking. The rule line under the buttons is the contract in one sentence.
 
-**Tang Chao:** Back as staff, the address is gone from the response, because least privilege is enforced server-side, not hidden in the template.
+**Tang Chao:** Top right: the workbench, filtered by status, so a staff member works a queue rather than a search box. Bottom left: the driver sees only the delivery assigned to them, with the address and the tracking number, and nothing else in the system.
 
-**Tang Chao:** Last, the administrator reads the aggregates for a date range and exports the same range: two date fills and one click, which is the interaction budget in practice.
+**Tang Chao:** Bottom right: the administrator reads aggregates for a date range and exports the same range as a CSV, two date fills and one click. Four roles, one order, and each screen shows only what that role may see.
 
-## 18 · 14:16–15:16 · Four levels, all automatic, all on every push
+## 18 · 14:27–15:27 · Four levels, all automatic, all on every push
 
 **Chung Ngon Man:** Verification checks the build against the specification at four levels, and all four run automatically on every push.
 
@@ -206,7 +206,7 @@ Total 19:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Chung Ngon Man:** The integrity check is the one people skip: it does not test behaviour, it tests that what we shipped is what we built.
 
-## 19 · 15:16–16:01 · What an observed outcome proves
+## 19 · 15:27–16:13 · What an observed outcome proves
 
 **Chung Ngon Man:** A test is only worth something if you can say what it proves. A repeat confirmation returns four-zero-nine with stock and ledger unchanged. A cancellation from confirmed restores stock exactly once, and a cancellation from created restores nothing.
 
@@ -216,7 +216,7 @@ Total 19:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Chung Ngon Man:** If a marker asks what the browser suite would miss, the answer is concurrency, which is why the integration suite owns the races.
 
-## 20 · 16:01–17:09 · Validation: the delivered system, exercised
+## 20 · 16:13–17:20 · Validation: the delivered system, exercised
 
 **Chung Ngon Man:** Validation exercises the delivered system rather than the specification, and ours ran in-team under a written protocol.
 
@@ -228,7 +228,7 @@ Total 19:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Li Mu Qiu:** The finding that mattered was the export: the sessions measured it at four interactions, and that number is what closed the change. A test that finds nothing is usually a test that asks nothing.
 
-## 21 · 17:09–18:01 · Measure, analyse, change, re-verify
+## 21 · 17:20–18:12 · Measure, analyse, change, re-verify
 
 **Tang Yi Jie:** Three requirements changed after validation, each costed in the change log, and nine of our own proposals were overturned by measurement rather than defended.
 
@@ -238,7 +238,7 @@ Total 19:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Tang Yi Jie:** Nine reversals, three of them the lead's own proposals, are in the register with the evidence that killed them. That is the part of the process we would defend hardest.
 
-## 22 · 18:01–19:08 · Ten risks, one index
+## 22 · 18:12–19:19 · Ten risks, one index
 
 **Tang Yi Jie:** Ten risks carry probability, impact, mitigation and owner. The two that moved the plan were the test week on the twenty-fourth of November and the October coursework peak, so test week carried acceptance and documentation only, and started no new feature.
 
@@ -248,7 +248,7 @@ Total 19:44 at 135 wpm. Seven speakers, one deck, no narration off-slide.
 
 **Wu Peng Bo:** The self-review lists the criticisms we could not fix, in-team validation and loopback performance, so nobody has to discover them for us.
 
-## 23 · 19:08–19:44 · Trace the requirement. Test the behaviour.
+## 23 · 19:19–19:56 · Trace the requirement. Test the behaviour.
 
 **Tang Yi Jie:** To close: a nine-hundred-and-thirty-seven-word report, eight increments, thirteen use cases, seven states, thirty-eight unit tests, one hundred and forty integration tests, two integrity checks, twenty-six browser checks and sixty-four unaided attempts.
 
