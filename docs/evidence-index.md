@@ -64,7 +64,8 @@ Every claim in the final report points here. Each row names the artefact, the cl
 | Submission gate | Recounts words, resolves links, checks the PDF digest | `node docs/submission/gate.mjs` |
 | Consistency audit | Documents, logs, signatures and the report agree; no student data in the repository | `node docs/submission/consistency-check.mjs` |
 | History audit | Every commit's manifest, PDF digest and date pair verify | `node docs/submission/history-audit.mjs` |
-| Recorded presentation | Script with segment timings and the demo sequence | [`docs/submission/video-script.md`](submission/video-script.md) |
+| Recorded presentation deck | 19 slides, 16:9, speaker notes carrying an 18-minute script | [`docs/submission/Group42-COMP3500SEF-Deck.pptx`](submission/Group42-COMP3500SEF-Deck.pptx) |
+| Recorded presentation script | Segment timings and the demo sequence | [`docs/submission/video-script.md`](submission/video-script.md) |
 
 ## Reproducing the evidence
 
