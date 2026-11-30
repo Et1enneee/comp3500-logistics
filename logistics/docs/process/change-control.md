@@ -1,5 +1,8 @@
 # Change control
 
+> **Owner:** Wu Peng Bo (documentation) · **Reviewer:** Tang Yi Jie (lead) · **Approved:** all seven at M2, 22 Sep 2026
+
+
 Change control protects two assets: the contracts frozen on 8 October 2026 and the requirement baseline
 agreed on 30 September 2026. The rule is simple and it was applied eight times between October and
 November 2026: change the requirement first, change the code second, record both on the day, and bump

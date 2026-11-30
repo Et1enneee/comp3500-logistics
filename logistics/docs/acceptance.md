@@ -1,5 +1,8 @@
 # Acceptance scenarios — v0.4.2
 
+> **Owner:** Chung Ngon Man (test and QA) · **Reviewer:** Li Mu Qiu (test and QA) · **Approved:** Tang Yi Jie, 12 Nov 2026
+
+
 Baseline: application v0.4.2, 12 November 2026; 38 unit tests, 140 integration tests across 13 suites, 2 integrity checks and 26 browser acceptance checks. Each scenario below states the condition, the action and the observable result, and names the record that executes it. Rows marked **boundary** carry the sharp cases the lifecycle depends on. Test files are under [`tests/`](../tests/); browser check numbers are the source-order indices of [`scripts/browser-smoke.mjs`](../scripts/browser-smoke.mjs).
 
 | Req | Given | When | Then | Verification entry |

@@ -45,3 +45,13 @@ first.
   lost update deducts twice.
 - **Rejected:** status 200 with a warning body; clients cannot tell a repeat from a success.
 - **Rejected:** a database trigger for the ledger; it is invisible to tests and cannot record the acting user.
+
+## Revision history
+
+**2026-10-22 — an earlier answer to the repeat-submission defect, withdrawn.** The first proposal on
+record was to disable the Confirm control once pressed. It was withdrawn the same day: the second
+request does not have to come from our interface, so an interface guard cannot make the rule true.
+The guard moved into the transaction, which is the decision above. Reproduced by Chung Ngon Man,
+withdrawn by Tang Yi Jie, implemented by Yin Pei Xu; the failing case was written before the fix and
+is recorded in [`../process/reviews/03-confirmation-2026-10-28.md`](../process/reviews/03-confirmation-2026-10-28.md)
+and in [`reversals.md`](../process/reversals.md) R2.

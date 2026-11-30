@@ -1,5 +1,8 @@
 # Order and Logistics API — v0.4.2
 
+> **Owner:** Yin Pei Xu (core engine) · **Reviewer:** Tang Chao (interface) · **Approved:** Tang Yi Jie, 8 Oct 2026
+
+
 > Current contract: sessions, orders, cancellation, inventory, notifications, reports and driver assignment. The **v0.4.0 API Additions** section below is the authoritative statement of the current capabilities; the v0.3.1 material that follows it is retained because the report cites it as the contract the confirmation increment was reviewed against, and because the error codes still apply where it does not conflict with the additions.
 >
 > Where the two disagree, the later section wins: cancellation, inventory, notifications, reports and real sessions are part of the shipped contract, not future work.

@@ -1,5 +1,8 @@
 # User-test protocol
 
+> **Owner:** Chung Ngon Man (test and QA) · **Reviewer:** Li Mu Qiu (test and QA) · **Approved:** Tang Yi Jie, 13 Nov 2026
+
+
 Purpose: produce a reproducible record of how long the six core tasks take and how often they succeed. The numbers in report §7 come from this record.
 
 ## Setup

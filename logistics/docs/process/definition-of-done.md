@@ -1,5 +1,8 @@
 # Definition of Done
 
+> **Owner:** Tang Yi Jie (lead) · **Reviewer:** Wu Peng Bo (documentation) · **Approved:** all seven at M2, 22 Sep 2026
+
+
 This page defines when a work card is finished and when an increment may close. It applies to every
 pull request on `main` and to the closing review of every increment in
 [`increments.md`](increments.md). Eight checks, no more: a card is done when all eight are recorded as

@@ -1,5 +1,8 @@
 # Git workflow — branches, commits, pull requests
 
+> **Owner:** Tang Yi Jie (lead) · **Reviewer:** Yin Pei Xu (core engine) · **Approved:** all seven at M2, 22 Sep 2026
+
+
 This page is the repository's operating rule for version control. It applies to all seven members and
 to every file in the tree: application code under `logistics/`, documentation under `logistics/docs/`,
 and the root workflow under `.github/workflows/ci.yml`. The rule is enforced by branch protection, by

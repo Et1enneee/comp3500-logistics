@@ -1,5 +1,8 @@
 # Increment definitions
 
+> **Owner:** Tang Yi Jie (lead) · **Reviewer:** Wu Peng Bo (documentation) · **Approved:** Tang Yi Jie, 12 Nov 2026
+
+
 | Increment and date | Trigger / activity | Outcome |
 |---|---|---|
 | Planning, 9–11 Oct 2026 | Coursework kickoff | Scope, roles, API contracts ([register](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/process/increments.md)) |

@@ -1,5 +1,8 @@
 # Software Requirements Specification — Warehouse Logistics
 
+> **Owner:** Tang Yi Jie (requirements lead) · **Reviewer:** Chung Ngon Man (test and QA), Yang Ting Zhang (modelling) · **Approved:** Tang Yi Jie, 15 Nov 2026
+
+
 Application v0.4.2, 12 November 2026. Requirements are stated with the criteria that decide whether they are met, and every requirement names the record that verifies it: 38 unit tests, 140 integration tests across 13 suites, 2 integrity checks, 26 browser acceptance checks, 13 use cases and 11 walked core operations.
 
 ## 1. Purpose and scope

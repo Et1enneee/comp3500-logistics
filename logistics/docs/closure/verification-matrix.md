@@ -1,5 +1,8 @@
 # Verification matrix — v0.4.2 (12 November 2026)
 
+> **Owner:** Chung Ngon Man (test and QA) · **Reviewer:** Tang Yi Jie (lead) · **Approved:** Tang Yi Jie, 12 Nov 2026
+
+
 Final numbers for this baseline: unit 38 passed (Vitest), integration 140 passed across 13 suites, integrity 2 checks, browser acceptance 26 checks (20 operation checks and 6 cross-cutting), 13 use cases under four roles, and 11 core operations walked in at most three interactions. Typecheck, lint, production build and the migration check pass on the same source. Every row below names a capability of the shipped system, the module that implements it, and the record that proves it.
 
 Paths are relative to `logistics/`. Browser check numbers are the source-order indices of [`scripts/browser-smoke.mjs`](../../scripts/browser-smoke.mjs) and match [`evidence/walkthrough/automated-walkthrough.md`](../../evidence/walkthrough/automated-walkthrough.md).

@@ -1,5 +1,8 @@
 # Diagram review — response to the critique of 10 November 2026
 
+> **Owner:** Yang Ting Zhang (modelling) · **Reviewer:** Tang Yi Jie (lead) · **Approved:** Tang Yi Jie, 11 Nov 2026
+
+
 The lecturer's criticism was one sentence long and applied to four figures: *some diagrams are incorrect; the role-based design is clear.* With Yang Ting Zhang chairing, we read that as a demand for one thing — each figure must decide something, and must say the same thing as the code. The review ran on 10–11 November and closed in `../process/reviews/06-diagram-review-2026-11-11.md`.
 
 ## What changed

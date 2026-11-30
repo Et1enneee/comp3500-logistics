@@ -46,3 +46,14 @@ nullable for historical shipments.
 - **Rejected:** a two-step read-then-write assignment — a pickup can land between the read and the write, and
   the late assignment overwrites a started delivery.
 - **Rejected:** a shipment list per order with "latest wins"; every reader needs the same ordering rule.
+
+## Revision history
+
+**2026-11-02 — the first version of this record was wrong.** It stated that `driverId` is written when
+the shipment is created and never edited. The driver review showed the rule is unusable: staff must be
+able to correct a wrong assignment until the driver starts, and a rule that forbids correction pushes
+the mistake into a phone call. The record was rewritten as a bounded window — assignment allowed while
+the order is `SHIPPED`, locked at pickup by the same conditional write — and the superseded version is
+kept in Git rather than deleted. Rejected by Yin Pei Xu, rewritten and re-signed by Tang Yi Jie; see
+[`../process/reviews/05-driver-privacy-2026-11-02.md`](../process/reviews/05-driver-privacy-2026-11-02.md)
+and [`reversals.md`](../process/reversals.md) R4.

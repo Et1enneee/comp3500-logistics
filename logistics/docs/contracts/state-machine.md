@@ -1,5 +1,8 @@
 # Order lifecycle — contract (v0.4.2)
 
+> **Owner:** Yin Pei Xu (core engine) · **Reviewer:** Chung Ngon Man (test and QA) · **Approved:** Tang Yi Jie, 8 Oct 2026
+
+
 The lifecycle is defined once, in `lib/constants.ts`, and both the domain code and the tests read it. This page states the same contract in prose so a reviewer can check three artefacts against each other: this table, the state diagram, and the transition table in code.
 
 ## States

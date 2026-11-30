@@ -1,5 +1,8 @@
 # Frozen Baseline v0.3.1 · Data Terminology
 
+> **Owner:** Yin Pei Xu (core engine) · **Reviewer:** Yang Ting Zhang (modelling) · **Approved:** Tang Yi Jie, 8 Oct 2026
+
+
 The structure is authoritative in prisma/schema.prisma. No schema migration this round; it keeps the inverse relations fixed by Yin Peixu and the existing initial migration.
 
 - Product.stock explicitly means **available stock** in this candidate implementation, not "physical on-hand including reserved". This is the frozen implementation's semantic convergence on the early contract's "book on-hand" wording; this file records the currently runnable behavior. Yin has source-reviewed and confirmed no double deduction; it is not presumed that all teammates' old files are synced, nor that Yang has signed off. Full requirements coverage is in ../closure/scope-and-srs-addendum.md.

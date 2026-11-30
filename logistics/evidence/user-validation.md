@@ -1,5 +1,8 @@
 # User validation — per-increment records
 
+> **Owner:** Li Mu Qiu (test and QA) · **Reviewer:** Chung Ngon Man (test and QA) · **Approved:** Tang Yi Jie, 13 Nov 2026
+
+
 Original textual record from the team handover, recorded per increment as text rather than CSV. Dates follow the increment register. Version numbers were not captured separately; each increment is identified by its date and name. Environment: local. Time zone: UTC+08:00. Every `Y` below was completed unaided; `—` means the task was not yet implemented in that increment and was not attempted. Plan-review and driver-planning sheets are recorded but excluded from the task-attempt count. This is why the sheets differ across versions. Recorders: Chung Ngon Man and Li Mu Qiu. Only the two tester names are retained; no contact details or real addresses are recorded.
 
 ## Task key

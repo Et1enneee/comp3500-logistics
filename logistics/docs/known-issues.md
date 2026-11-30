@@ -1,5 +1,8 @@
 # Known Limitations and Risks (v0.4.2)
 
+> **Owner:** Chung Ngon Man (test and QA) · **Reviewer:** Tang Yi Jie (lead) · **Approved:** Tang Yi Jie, 12 Nov 2026
+
+
 Items below are recorded with the condition they apply under, so that a reader can tell what was verified and where the boundary of the demonstration sits.
 
 1. **Local demo only, not a production system.** No TLS termination, reverse proxy, backups, monitoring, or public-network hardening; HTTPS-related behavior (Cookie `Secure`) exists only on the code path and has not been verified with a real certificate deployment.

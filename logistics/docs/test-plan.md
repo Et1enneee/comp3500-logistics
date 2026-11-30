@@ -1,5 +1,8 @@
 # Test plan — v0.4.2
 
+> **Owner:** Chung Ngon Man (test and QA) · **Reviewer:** Li Mu Qiu (test and QA) · **Approved:** Tang Yi Jie, 12 Nov 2026
+
+
 Baseline: application v0.4.2, final verification 12 November 2026. The plan covers four test levels and the techniques used to design their cases. Final numbers: unit 38 passed (Vitest), integration 140 passed across 13 suites, integrity 2 checks, browser acceptance 26 checks, 11 core operations walked, and 13 use cases under four roles.
 
 ## 1. Test levels

@@ -1,5 +1,8 @@
 # Requirements Traceability — v0.4.2
 
+> **Owner:** Tang Yi Jie (requirements lead) · **Reviewer:** Chung Ngon Man (test and QA) · **Approved:** Tang Yi Jie, 15 Nov 2026
+
+
 Baseline: application v0.4.2, 12 November 2026. Every requirement of the [SRS](requirements/srs.md) appears once below, with the priority it carries, the code that implements it, the test or evidence record that verifies it, the decision that placed it in scope, and the design rationale. Final verification numbers for this baseline: 38 unit tests (Vitest), 140 integration tests across 13 suites, 2 integrity checks, 26 browser acceptance checks, 13 use cases under four roles, and 11 core operations walked in at most three interactions.
 
 Paths are relative to `logistics/`. Route files with a dynamic segment appear as code, because their brackets break link syntax.

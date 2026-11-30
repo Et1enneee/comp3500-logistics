@@ -1,5 +1,8 @@
 # Design decisions
 
+> **Owner:** Tang Yi Jie (lead) · **Reviewer:** Yang Ting Zhang (modelling) · **Approved:** Tang Yi Jie, 2 Nov 2026
+
+
 This directory holds the architecture decision records for the warehouse logistics application
 (COMP 3500SEF, Group 42) and the index that ties them to the code. One decision, one file, MADR shape:
 status, date, deciders, context, decision, consequences, alternatives considered. Each consequence names

@@ -1,5 +1,8 @@
 # Evidence index
 
+> **Owner:** Wu Peng Bo (documentation) · **Reviewer:** Tang Yi Jie (lead) · **Approved:** Tang Yi Jie, 27 Nov 2026
+
+
 Every claim in the final report points here. Each row names the artefact, the claim it supports and the command or route that produced it. Paths are relative to the repository root; `logistics/` holds the application, `docs/` holds the process and submission record.
 
 ## 1. Process and management
@@ -12,6 +15,8 @@ Every claim in the final report points here. Each row names the artefact, the cl
 | Risk register | Ten risks with probability, impact, mitigation, owner and status | [`logistics/docs/process/risks.md`](../logistics/docs/process/risks.md) |
 | Definition of done | The checklist a review applies before an increment closes | [`logistics/docs/process/definition-of-done.md`](../logistics/docs/process/definition-of-done.md) |
 | Git workflow and change control | Branch, review, requirement-ID and change-request rules | [`logistics/docs/process/git-workflow.md`](../logistics/docs/process/git-workflow.md), [`change-control.md`](../logistics/docs/process/change-control.md) |
+| Contributions and sign-off | Author, reviewer and approval for every artefact | [`docs/process/contributions.md`](process/contributions.md) |
+| Reversal register | Nine proposals we made and then overturned, with the evidence and the signer | [`logistics/docs/process/reversals.md`](../logistics/docs/process/reversals.md) |
 | Change log | Requirement changes with date and disposition | [`logistics/CHANGELOG.md`](../logistics/CHANGELOG.md) |
 
 ## 2. Requirements and models
@@ -56,6 +61,7 @@ Every claim in the final report points here. Each row names the artefact, the cl
 | Report source and PDF | Markdown source, rendered PDF, PDF digest | [`docs/submission/report.md`](submission/report.md), [`report.pdf`](submission/report.pdf), [`report.pdf.sha256`](submission/report.pdf.sha256) |
 | Word gate | Counts body words, figures and captions excluded | `sh docs/submission/wordcount.sh` |
 | Submission gate | Recounts words, resolves links, checks the PDF digest | `node docs/submission/gate.mjs` |
+| Consistency audit | Documents, logs, signatures and the report agree; no student data in the repository | `node docs/submission/consistency-check.mjs` |
 | Recorded presentation | Script with segment timings and the demo sequence | [`docs/submission/video-script.md`](submission/video-script.md) |
 
 ## Reproducing the evidence
@@ -69,6 +75,7 @@ npm run lint && npm run build
 
 # submission artefacts
 node docs/submission/gate.mjs
+node docs/submission/consistency-check.mjs
 sh docs/submission/wordcount.sh
 python3 docs/submission/render-report.py
 node docs/user-test/summarise.mjs docs/user-test/sessions.csv

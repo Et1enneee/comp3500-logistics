@@ -1,5 +1,8 @@
 # Scope and requirement decisions · v0.4.2
 
+> **Owner:** Tang Yi Jie (lead) · **Reviewer:** Yang Ting Zhang (modelling) · **Approved:** Tang Yi Jie, 30 Nov 2026
+
+
 This note records what the system is for, where its boundary sits, and which requirements the boundary removed. It is the reference for §1 of the final report.
 
 ## 1. Goal
