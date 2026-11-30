@@ -59,6 +59,8 @@ def make_table(rows):
     ncol = len(rows[0])
     if ncol == 2:
         widths = [0.30, 0.70]
+    elif ncol == 3:
+        widths = [0.24, 0.44, 0.32]
     elif ncol == 4:
         widths = [0.32, 0.40, 0.16, 0.12]
     else:
