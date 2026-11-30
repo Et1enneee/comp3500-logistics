@@ -9,7 +9,7 @@ The submitted report is generated from source, not written twice:
 | PDF digest | [`docs/submission/report.pdf.sha256`](submission/report.pdf.sha256) |
 | Word gate (course rule: figures and captions excluded) | `sh docs/submission/wordcount.sh` |
 | Submission gate (words, links, figures, digest) | `node docs/submission/gate.mjs` |
-| Presentation deck and narration | [`docs/submission/Group42-COMP3500SEF-Deck.pptx`](submission/Group42-COMP3500SEF-Deck.pptx), [`video-narration.md`](submission/video-narration.md), `python3 docs/submission/build-deck.py` |
+| Presentation deck and script | [`docs/submission/Group42-COMP3500SEF-Deck.pptx`](submission/Group42-COMP3500SEF-Deck.pptx), [`video-script.md`](submission/video-script.md), `python3 docs/submission/build-deck.py` |
 
 Current state: **935 words** of body text under the course rule (1000 allowed; 995 with captions), six figures (use case, state machine, class, sequence, activity, layering), ten sections and an evidence appendix; every claim carries a path, a date or a test count, and the gate resolves all 22 repository links in the report before the PDF is rendered.
 
