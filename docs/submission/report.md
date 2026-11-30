@@ -2,7 +2,7 @@ https://github.com/Et1enneee/comp3500-logistics
 
 # COMP 3500SEF · Final Report — Warehouse Logistics Management System
 
-**Group 42:** Tang Yi Jie (lead), Yin Pei Xu (engine), Tang Chao (interface), Yang Ting Zhang (models), Wu Peng Bo (documentation), Chung and Li (test and QA)  
+**Group 42:** Tang Yi Jie (lead), Yin Pei Xu (engine), Wu Peng Bo (documentation), Li Mu Qiu and Chung Ngon Man (test and QA), Tang Chao (interface), Yang Ting Zhang (models)  
 **Run** (Node 24): `npm run setup`, `db:setup`, `db:seed:demo`, `dev:local` ([README](https://github.com/Et1enneee/comp3500-logistics/blob/main/README.md))
 
 ## 1. Problem and scope
@@ -91,7 +91,7 @@ Validation exercised the delivered system, not the specification. Eleven operati
 
 ## 8. Evolution and reconciliation
 
-Three requirements changed, each costed before acceptance, and nine of our own proposals were overturned by measurement ([change log](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/CHANGELOG.md), [reversals](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/process/reversals.md)). NFR-01 and NFR-02 were restated once hosting was dropped; export moved from four interactions to three after the combined path still measured four and was rejected; two tests closed the CI-health gap. Table C records source, date and disposition, and names its signatory.
+Three requirements changed, each costed before acceptance, and nine of our own proposals were overturned by measurement ([change log](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/CHANGELOG.md), [reversals](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/process/reversals.md)). NFR-01 and NFR-02 were restated once hosting was dropped; export moved from four interactions to three after the combined path still measured four and was rejected; two tests closed the CI-health gap. Table C records source, date and disposition.
 
 **Table C. Feedback**
 

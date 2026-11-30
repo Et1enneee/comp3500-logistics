@@ -6,13 +6,13 @@ Roles follow the allocation agreed at kickoff (M2, 22 September 2026) and never 
 
 | Member | Role in the project | Owns |
 |---|---|---|
-| Tang Yi Jie | Group leader, Scrum Master, requirements lead, lead developer | Process and increments, SRS, contracts, lifecycle table, confirmation boundary, release and baselines, report, submission gate |
-| Yin Pei Xu | Developer, core engine | Order state machine, stock claim and ledger, data layer, shipment numbering |
-| Tang Chao | Developer, interface | Order form, tracking page, report page, interaction-budget measurement |
-| Yang Ting Zhang | Architecture and modelling | Use-case, state, entity, sequence and architecture figures; risk register co-owner |
-| Wu Peng Bo | Documentation and external liaison | Minutes, change log, SRS and report formatting, evidence archiving, evidence index |
-| Chung Ngon Man | Test and QA | Test plan, state-transition and negative cases, review chair for the v0.2 integration, first validation tester |
-| Li Mu Qiu | Test and QA | Test execution, evidence screenshots, usability protocol, second validation tester |
+| 1 · Tang Yi Jie | Group leader, Scrum Master, requirements lead, lead developer | Process and increments, SRS, contracts, lifecycle table, confirmation boundary, release and baselines, report, submission gate |
+| 2 · Yin Pei Xu | Developer, core engine | Order state machine, stock claim and ledger, data layer, shipment numbering |
+| 3 · Wu Peng Bo | Documentation and external liaison | Minutes, change log, SRS and report formatting, evidence archiving, evidence index |
+| 4 · Li Mu Qiu | Test and QA | Test execution, evidence screenshots, usability protocol, second validation tester |
+| 5 · Chung Ngon Man | Test and QA | Test plan, state-transition and negative cases, review chair for the v0.2 integration, first validation tester |
+| 6 · Tang Chao | Developer, interface | Order form, tracking page, report page, interaction-budget measurement |
+| 7 · Yang Ting Zhang | Architecture and modelling | Use-case, state, entity, sequence and architecture figures; risk register co-owner |
 
 ## Who signed what
 

@@ -1,6 +1,6 @@
 # COMP 3500SEF · Individual Project Logbook
 
-**Tang Yi Jie** · Group 42 · Member No. 2 · Group Leader
+**Tang Yi Jie** · Group 42 · Member No. 1 · Group Leader
 
 **Project:** Warehouse Logistics Management System — https://github.com/Et1enneee/comp3500-logistics
 

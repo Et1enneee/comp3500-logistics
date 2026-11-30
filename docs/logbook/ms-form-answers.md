@@ -3,12 +3,12 @@
 Form: https://forms.cloud.microsoft/r/R6bLH9gHhU · deadline 8 December 2026, 23:59
 Uploads: this logbook PDF (Q6) and the group report PDF (Q7). Both are rendered from this repository.
 
-One placeholder remains before submitting: `[VIDEO_URL]`. Member numbering follows ascending student ID, which is how OLE lists a group; if OLE shows Tang Yi Jie as another number, change Q2 and the logbook cover line, then re-render.
+One placeholder remains before submitting: `[VIDEO_URL]`. Member numbers below follow the OLE group list exactly (1374120 = 1 … 1375949 = 7).
 
 | # | Field | Answer | Limit |
 |---|---|---|---|
 | 1 | Project group number | `42` | ≤ 70 |
-| 2 | Member number | `2` | ≤ 10 |
+| 2 | Member number | `1` | ≤ 10 |
 | 6 | Personal logbook PDF | `TangYiJie-COMP3500SEF-Logbook.pdf` | 1 file, ≤ 10 MB |
 | 7 | Group report PDF | `COMP3500SEF-Final-Report-Group42.pdf` | 1 file, ≤ 10 MB |
 | 8 | Repository URL | `https://github.com/Et1enneee/comp3500-logistics` | URL |
@@ -33,15 +33,15 @@ One placeholder remains before submitting: `[VIDEO_URL]`. Member numbering follo
 
 Member numbers follow the group list in OLE; the names below follow the report's order. Members 8–10 are not in the group, so they are marked Below Average as the form instructs.
 
-| Member | Name | Rank |
-|---|---|---|
-| 1 | Tang Yi Jie | Above Average |
-| 2 | Yin Pei Xu | Excellent |
-| 3 | Tang Chao | Above Average |
-| 4 | Yang Ting Zhang | Above Average |
-| 5 | Wu Peng Bo | Above Average |
-| 6 | Chung Ngon Man | Above Average |
-| 7 | Li Mu Qiu | Above Average |
+| Member | Name | Student ID | Rank |
+|---|---|---|---|
+| 1 | Tang Yi Jie | 1374120 | Above Average |
+| 2 | Yin Pei Xu | 1379292 | Excellent |
+| 3 | Wu Peng Bo | 1380210 | Above Average |
+| 4 | Li Mu Qiu | 1378819 | Above Average |
+| 5 | Chung Ngon Man | 1319477 | Above Average |
+| 6 | Tang Chao | 1379150 | Above Average |
+| 7 | Yang Ting Zhang | 1375949 | Above Average |
 | 8 | — (not in group) | Below Average |
 | 9 | — (not in group) | Below Average |
 | 10 | — (not in group) | Below Average |
@@ -68,15 +68,15 @@ No AI tool had access to credentials or to the demo database, and no generated t
 
 Percentages are my estimate of effort across the whole project; they sum to 100%.
 
-| Member | Contribution | Share |
-|---|---|---|
-| 1 Tang Yi Jie (leader) | Process and review gates, SRS and contracts, lifecycle table, atomic confirmation, baselines and manifest, integrity check, submission gate, report, video script | 20% |
-| 2 Yin Pei Xu | Core engine: order state machine, stock claim and ledger, data layer, shipment numbering; the transaction survived every later increment | 18% |
-| 3 Tang Chao | Interface: order form, tracking page, report page, and the interaction-budget work that made NFR-04 measurable | 13% |
-| 4 Yang Ting Zhang | Modelling: use-case, state, entity and sequence diagrams, and the four-day redraw after the lecturer's critique; risk register co-owner | 13% |
-| 5 Wu Peng Bo | Minutes for fourteen meetings, change log, SRS and report formatting, evidence archiving | 12% |
-| 6 Chung Ngon Man | Test plan, state-transition and negative cases, review chair for the v0.2 integration, 32 unaided validation attempts | 12% |
-| 7 Li Mu Qiu | Test execution, evidence screenshots, usability walkthrough protocol, 32 unaided validation attempts | 12% |
+| Member | Name | Contribution | Share |
+|---|---|---|---|
+| 1 | Tang Yi Jie (leader) | Process and review gates, SRS and contracts, lifecycle table, atomic confirmation, baselines and manifest, integrity check, submission gate, report, video script | 20% |
+| 2 | Yin Pei Xu | Core engine: order state machine, stock claim and ledger, data layer, shipment numbering; the transaction survived every later increment | 18% |
+| 3 | Wu Peng Bo | Minutes for fourteen meetings, change log, SRS and report formatting, evidence archiving | 12% |
+| 4 | Li Mu Qiu | Test execution, evidence screenshots, usability walkthrough protocol, 32 unaided validation attempts | 12% |
+| 5 | Chung Ngon Man | Test plan, state-transition and negative cases, review chair for the v0.2 integration, 32 unaided validation attempts | 12% |
+| 6 | Tang Chao | Interface: order form, tracking page, report page, and the interaction-budget work that made NFR-04 measurable | 13% |
+| 7 | Yang Ting Zhang | Modelling: use-case, state, entity and sequence diagrams, and the four-day redraw after the lecturer's critique; risk register co-owner | 13% |
 
 Two notes for the record. First, the confirmation boundary was specified and tested by me but implemented by Yin Pei Xu; I do not claim his code. Second, the 64 validation attempts were run by Chung Ngon Man and Li Mu Qiu; my part was the protocol and the reading of the results.
 
