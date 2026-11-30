@@ -168,7 +168,7 @@ I led a seven-person team from topic choice on 18 September to submission on 8 D
 
 **Agenda:** render the final PDF and check every link; rehearse the uploads; draft the MS Form answers; agree the contingency.
 
-**Participation and plan.** Six of seven online. We rendered the report from source, confirmed five pages, five figures and every link resolving to a repository path, and recorded the PDF digest. The upload path was rehearsed: the leader submits the group report in OLE, and every member submits the individual logbook with the same group PDF attached. The form answers were drafted and checked against the 400-character limits. The contingency is two offline copies of every deliverable and a written record of what was submitted, by whom and when.
+**Participation and plan.** Six of seven online. We rendered the report from source, confirmed the page count, the figure set and every link resolving to a repository path, and recorded the PDF digest. The upload path was rehearsed: the leader submits the group report in OLE, and every member submits the individual logbook with the same group PDF attached. The form answers were drafted and checked against the 400-character limits. The contingency is two offline copies of every deliverable and a written record of what was submitted, by whom and when.
 
 **My contribution.** I performed the dry run, recorded the digest, drafted the form answers for my own submission, and confirmed the repository state that the report cites. I also fixed the last inconsistency found in the dry run: a table that named a suite count the code did not have.
 

@@ -23,7 +23,7 @@ The three figures added on 30 November were drawn by Yang Ting Zhang from the co
 - **Actors.** Stick figures outside the system boundary, drawn once each; the earlier role-box variant is kept only as a coverage table outside the report.
 - **Colour.** No figure uses colour as the only carrier of meaning: permission is carried by association lines, stock effects by edge labels, and composition by the diamond, so every figure survives a black-and-white print.
 - **Captions.** Each caption states what the figure decides. A caption that asks a question ("which transitions reserve stock?") was treated as a defect, because it hands the work back to the reader.
-- **Print.** All five figures were rendered at 100% scale and checked for clipped text and overlapping arrow labels; the Python sources are in `../../docs/submission/figures/` and `docs/closure/`.
+- **Print.** All six figures were rendered at 100% scale and checked for clipped text and overlapping arrow labels; the Python sources are in `../../docs/submission/figures/` and `docs/closure/`.
 
 ## Figures and their sources
 
