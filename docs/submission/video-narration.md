@@ -27,10 +27,10 @@ We ran an incremental process with review gates. Eight increments, each opening 
          The seventeenth of October review found two defects: a repeated submission could confirm an order twice, and stock moved with no ledger record. That increment closed on the twenty-eighth with the fix and the tests. Integration closed on the first of November, driver and privacy on the second, the diagrams were redrawn on the eleventh after the lecturer's critique, export was simplified the same week, and two regression tests closed the CI gap on the twelfth.
          Every closure cuts a version baseline, from v0.1 to v0.4.2, which makes the history checkable rather than remembered.
 
-## 06 · Requirements — Eight functional and five non-functional requirements  (0.8 min)
+## 06 · Requirements — Eight functional and five non-functional requirements  (0.9 min)
 
 Eight functional requirements and five non-functional requirements. Each functional requirement has a priority, an observable criterion and the test that checks it, so the requirements table is also our traceability matrix.
-         The non-functional requirements are where projects usually cheat, so we made them measurable. Performance gives a budget on the demo host: two seconds for the API, three for the first paint, thirty samples per endpoint. CI says every commit ends green. Least privilege says the delivery address is readable only by the assigned driver. And the interaction budget allows three interactions per core operation, where one interaction is one fill, one selection or one click, and navigation does not count.
+         The non-functional requirements are where projects usually cheat, so we made them measurable. Performance gives a budget on the demo host: two seconds for the API, three for the first paint, thirty samples per endpoint. CI is green at every push to main, and every commit's manifest verifies. Least privilege says the delivery address is readable only by the assigned driver. And the interaction budget allows three interactions per core operation, where one interaction is one fill, one selection or one click, and navigation does not count.
 
 ## 07 · Requirements — Four activities, not one document  (0.8 min)
 
@@ -141,4 +141,4 @@ To close. A five-page report of nine hundred and forty-nine words. One warehouse
 
 ---
 
-**Total runtime:** 18.7 minutes (24 slides).
+**Total runtime:** 18.8 minutes (24 slides).
