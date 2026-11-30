@@ -10,6 +10,8 @@ PASS  use cases                                         13 declared in usecase.p
 PASS  walkthrough operations                            11 rows
 PASS  session rows                                      64 attempts
 PASS  session outcomes                                  64/64 succeeded
+PASS  version line closed                               6 baselines: v0.1 → v0.4.2
+PASS  figure sources resolve                            6 figures, 0 missing
 PASS  report states 38 unit                             present
 PASS  report states 140 integration                     present
 PASS  report states 26 browser                          present
@@ -24,6 +26,6 @@ PASS  reviews carry a chair                             8 complete
 PASS  reversal register                                 9 documented reversals
 PASS  reversals name the proposer and the signer        date, proposal, proposer, why wrong, evidence, signer, location
 PASS  no student emails or IDs in the repository        clean
-PASS  report PDF present                                345 KB
+PASS  report PDF present                                544 KB
 
 Result: PASS — documents, logs and signatures agree

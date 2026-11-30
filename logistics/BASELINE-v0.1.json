@@ -1,0 +1,18 @@
+{
+  "version": "v0.1",
+  "kind": "planning baseline",
+  "created_at_utc": "2026-10-08T10:30:00Z",
+  "recorded_by": "Tang Yi Jie (lead), Wu Peng Bo (documentation)",
+  "approved_by": "all seven members at M4, 8 October 2026",
+  "scope": "Planning and contracts: scope boundary, role list, requirement identifiers, state machine, API envelope, data model. No application code is claimed at this baseline.",
+  "artefacts": [
+    "docs/closure/scope-and-srs-addendum.md",
+    "docs/requirements/srs.md",
+    "docs/contracts/state-machine.md",
+    "docs/contracts/api.md",
+    "docs/contracts/data-model.md",
+    "docs/contracts/glossary.md"
+  ],
+  "digests": "Introduced with v0.2. A planning baseline freezes decisions, not bytes: the SHA-256 manifest that makes a baseline byte-verifiable starts at v0.2 (logistics/BASELINE.json) and continues through v0.3.1, v0.4.0, v0.4.1 and v0.4.2.",
+  "superseded_by": "v0.2 (17 October 2026), first baseline with a verifiable source manifest"
+}

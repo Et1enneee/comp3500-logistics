@@ -50,8 +50,20 @@ const success = sessions.filter((l) => l.includes(",success,"));
 check("session rows", sessions.length === 64, `${sessions.length} attempts`);
 check("session outcomes", success.length === 64, `${success.length}/64 succeeded`);
 
+// ---- version line is closed ----------------------------------------------
+const baselines = ["BASELINE-v0.1.json", "BASELINE.json", "BASELINE-v0.3.1.json", "BASELINE-v0.4.0.json", "BASELINE-v0.4.1.json", "BASELINE-v0.4.2.json"];
+const missingBaselines = baselines.filter((b) => !existsSync(path.join(root, "logistics", b)));
+check("version line closed", missingBaselines.length === 0,
+  missingBaselines.length ? missingBaselines.join(", ") : `${baselines.length} baselines: v0.1 → v0.4.2`);
+
 // ---- the report agrees with the logs -------------------------------------
 const report = read("docs/submission/report.md");
+// ---- every figure in the report resolves ---------------------------------
+const figureUrls = [...report.matchAll(/\(https:\/\/raw\.githubusercontent\.com\/Et1enneee\/comp3500-logistics\/main\/([^)]+)\)/g)].map((m) => m[1]);
+const missingFigures = figureUrls.filter((f) => !existsSync(path.join(root, f)));
+check("figure sources resolve", missingFigures.length === 0 && figureUrls.length === 6,
+  `${figureUrls.length} figures, ${missingFigures.length} missing`);
+
 const claims = [
   ["38 unit", /38 unit tests/],
   ["140 integration", /140 integration tests/],

@@ -103,10 +103,13 @@ with TemporaryDirectory() as td:
                         '--window-size=%d,%d'%(iw,ih),
                         'file://%s'%svg],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
       subprocess.run(['magick',str(raw),'-background','white','-alpha','remove','-colorspace','gray',str(png)],check=True)
-      if 'state-machine' in suffix: maxh=298
+      if 'usecase-uml' in suffix: maxh=436
+      elif 'class-diagram' in suffix: maxh=404
+      elif 'activity-fulfilment' in suffix: maxh=404
+      elif 'state-machine' in suffix: maxh=298
       elif 'roles-usecases' in suffix: maxh=310
       elif 'er-attributed' in suffix: maxh=290
-      elif 'sequence-diagram' in suffix: maxh=330
+      elif 'sequence-diagram' in suffix: maxh=430
       elif 'architecture' in suffix: maxh=225
       else: maxh=230
       im=Image(str(png)); maxw=A4[0]-90

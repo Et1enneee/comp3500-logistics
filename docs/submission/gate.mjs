@@ -22,7 +22,7 @@ const reportPath = path.join(root, "docs/submission/report.md");
 const pdfPath = path.join(root, "docs/submission/report.pdf");
 const digestPath = path.join(root, "docs/submission/report.pdf.sha256");
 const LIMIT = 1000;
-const CAPTIONS = 5;
+const CAPTIONS = 6;
 
 const report = readFileSync(reportPath, "utf8");
 const lines = report.split("\n");
