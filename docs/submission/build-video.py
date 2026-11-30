@@ -80,12 +80,16 @@ def base_slide(kicker, title, bullets, footer_no, image=None, caption=None):
             cf = font(REG, 20)
             d.text((px, py + pic.height + 22), caption, font=cf, fill=MUTED)
     else:
-        bf = font(REG, 34)
-        for b in bullets:
-            for line in wrap(d, b, bf, W - 240):
-                d.text((120, y), "·  " + line if not line.startswith("·") else line, font=bf, fill=INK)
-                y += 50
-            y += 16
+        bf = font(REG, 38)
+        wrapped = [wrap(d, b, bf, W - 280) for b in bullets]
+        total_h = sum(len(ws) * 56 + 18 for ws in wrapped)
+        top, bottom = y, H - 110
+        y = top + max(0, (bottom - top - total_h) // 2)
+        for ws in wrapped:
+            for line in ws:
+                d.text((130, y), line, font=bf, fill=INK)
+                y += 56
+            y += 18
 
     d.rectangle([0, H - 70, W, H], fill=BAND)
     d.text((90, H - 48), "COMP 3500SEF · Group 42 · Warehouse Logistics Management System",
