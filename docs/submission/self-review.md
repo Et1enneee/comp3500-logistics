@@ -61,11 +61,12 @@ A reviewer read the report once without opening a link, then sampled ten links. 
 | Cold-read finding | Response in the delivered text |
 |---|---|
 | "Each closure cuts a baseline" contradicts two pairs of increments sharing a version | §2 now says only behaviour-changing increments cut a baseline, and Table A marks the diagram and CI-health rows as sharing v0.4.1 and v0.4.2 |
-| §7 says every operation was within three interactions, §8 says export moved from four to three | §8 now states the order of events: validation measured four, increment 7 closed it at three |
+| §7 says every operation was within three interactions, §8 says export moved from four to three | both sections now say the same thing: validation measured export at four, increment 7 closed it at three |
+| §6 "twenty operations" and §7 "eleven operations" read as a contradiction | §6 now reads "twenty operation checks over eleven operations (5 once, 3 twice, 3 thrice)", so 20 is a subset of 11 and the arithmetic is in the sentence |
 | "later 409" undefined | FR-02 now reads "a repeat returns 409, nothing changes" |
 | "≥1 line", "both suites" ambiguous | "≥1 order line"; "driver and privacy suites" |
 | "median 2.1 minutes" ambiguous against the session rows | §7 now gives both: 2.1 minutes per session, 24 seconds per attempt |
-| Testers looked external | §7 now says "our QA pair, not external users" |
+| Testers looked external | §7 now names the method — in-team, scripted, run by the two QA members independent of the module authors — and reports what the sessions found |
 | NFR-01's two ranges unattributed | §3 now attributes them: 30 API samples (3.2–13.6 ms), 3 paints (64–96 ms) |
 | "nine proposals" vs five rows in Table C | §8 now distinguishes nine reversals in the register from the five that changed a requirement |
 | Ten risks with no example | §9 names RK-03 and RK-06 and what they moved |

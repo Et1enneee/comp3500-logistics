@@ -7,7 +7,7 @@ https://github.com/Et1enneee/comp3500-logistics
 
 ## 1. Problem and scope
 
-One warehouse, four roles: customers order, track and cancel before picking; staff confirm, pick, ship and assign a driver; drivers see only their deliveries; administrators read aggregates and export CSV. It runs on Next.js, Prisma and SQLite over seeded data. Payments, multi-warehouse stock, self-registration and carrier integration were excluded at kickoff ([scope note](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/closure/scope-and-srs-addendum.md)); eight functional and five non-functional requirements follow. The course caps this report at 1000 words; depth sits in the evidence.
+One warehouse, four roles: customers order, track and cancel before picking; staff confirm, pick, ship and assign a driver; drivers see only their deliveries; administrators read aggregates and export CSV. It runs on Next.js, Prisma and SQLite. Payments, multi-warehouse stock, self-registration and carrier integration were out of scope at kickoff ([scope note](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/closure/scope-and-srs-addendum.md)); eight functional and five non-functional requirements follow. The course caps this report at 1000 words; depth sits in the evidence.
 
 ## 2. Process: increments closed by review
 
@@ -28,7 +28,7 @@ Development was incremental with a review gate: an increment opens on a trigger 
 
 ## 3. Requirements engineering
 
-Elicitation used the testers as proxies; the SRS stated verifiable criteria; the October review validated them; the change log managed change. Each requirement carries a MoSCoW priority, a criterion and its test; Table B is the traceability spine ([traceability](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/traceability.md)).
+Elicitation used the testers as proxies; the SRS stated verifiable criteria; October review validated them; the change log managed change. Each requirement carries a MoSCoW priority, a criterion and its test; Table B is the traceability spine ([traceability](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/traceability.md)).
 
 **Table B. Requirements**
 
@@ -55,7 +55,7 @@ NFR-05 Must — an increment closes on a recorded review or test run.
 
 ## 4. System models
 
-Six models, one question each; each caption states the claim.
+Six models; each caption states its claim.
 
 ![Use case diagram](https://raw.githubusercontent.com/Et1enneee/comp3500-logistics/main/logistics/docs/diagrams/usecase-uml.svg)
 
@@ -83,15 +83,15 @@ Six models, one question each; each caption states the claim.
 
 ## 5. Architecture and design
 
-Handlers authorise and own the transaction; domains hold the rules; Prisma over SQLite persists (Figure 6, [ADR-001](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-001-layered-architecture.md)). Confirmation is one transaction — guarded claim, status write, ledger row, notification — committing together or rolling back to 409, so FR-02 and FR-04 hold under concurrency ([ADR-002](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-002-atomic-confirmation.md)), with one transition table serving code and tests ([ADR-003](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-003-table-driven-lifecycle.md)). Assignment is bounded to the shipping-to-pickup window ([ADR-004](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-004-shipment-and-driver-lifetime.md)). Sessions keep hashes, not tokens, and every route names its roles ([ADR-005](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-005-authentication-design.md)).
+Handlers authorise and own the transaction; domains hold the rules; Prisma persists (Figure 6, [ADR-001](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-001-layered-architecture.md)). Confirmation is one transaction — guarded claim, status write, ledger row, notification — committing together or rolling back to 409, so FR-02 and FR-04 hold under concurrency ([ADR-002](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-002-atomic-confirmation.md)), with one transition table serving code and tests ([ADR-003](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-003-table-driven-lifecycle.md)). Assignment is bounded to the shipping-to-pickup window ([ADR-004](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-004-shipment-and-driver-lifetime.md)). Sessions keep hashes, not tokens, and every route names its roles ([ADR-005](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/design/adr/ADR-005-authentication-design.md)).
 
 ## 6. Verification
 
-Four levels run automatically on every push: 38 unit tests, 140 integration tests, 2 integrity checks and 26 Playwright browser checks — twenty operations plus six cross-cutting (validation errors, expired sessions, interface failures). Integration is state-transition based; integrity guards configuration — manifest match, guarded reset ([integrity](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/tests/integrity.check.mjs)).
+Four levels run automatically on every push: 38 unit tests, 140 integration tests, 2 integrity checks and 26 Playwright browser checks — twenty operation checks over eleven operations (5 once, 3 twice, 3 thrice) plus six cross-cutting (validation errors, expired sessions, interface failures). Integration is state-transition based; integrity guards configuration — manifest match, guarded reset ([integrity](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/tests/integrity.check.mjs)).
 
 ## 7. Validation
 
-Validation exercised the delivered system, not the specification. The eleven operations are the steps the six user tasks are built from; each was walked within three interactions (NFR-04) and mapped to a use case ([walkthrough](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/evidence/walkthrough/automated-walkthrough.md), [coverage](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/evidence/walkthrough/coverage-map.md)). Our QA pair, not external users, ran the six tasks under a written protocol: 32 attempts each, 64 total, all unaided, median 2.1 minutes per session, 24 seconds per attempt ([protocol](https://github.com/Et1enneee/comp3500-logistics/blob/main/docs/user-test/protocol.md), [record](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/evidence/user-validation.md), [rows](https://github.com/Et1enneee/comp3500-logistics/blob/main/docs/user-test/sessions.csv)).
+Validation exercised the delivered system, not the specification, and ran in-team under a written protocol. Eleven operations were walked end to end, each within three interactions (NFR-04) and mapped to a use case ([walkthrough](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/evidence/walkthrough/automated-walkthrough.md), [coverage](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/evidence/walkthrough/coverage-map.md)). The two QA members, independent of the module authors, ran six tasks built from those operations: 32 attempts each, 64 total, all unaided, median 2.1 minutes per session and 24 seconds per attempt ([protocol](https://github.com/Et1enneee/comp3500-logistics/blob/main/docs/user-test/protocol.md), [record](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/evidence/user-validation.md), [rows](https://github.com/Et1enneee/comp3500-logistics/blob/main/docs/user-test/sessions.csv)). The sessions found export at four interactions; increment 7 closed it at three.
 
 ## 8. Evolution and change control
 
@@ -105,15 +105,14 @@ Three requirements changed after validation, each costed; nine of our own propos
 | diagram critique (lecturer, 10–11 Nov) | figures redrawn against code |
 | export cost four interactions (#15, 11 Nov) | combined path rejected; direct adopted |
 | CI outcomes untested (review, 11 Nov) | two tests; 36 → 38 |
-| NFR-01/02 assumed hosting | restated for demo host, baseline-level CI |
 
 ## 9. Risk management
 
-Ten risks carry probability, impact, mitigation and owner ([register](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/process/risks.md)). RK-03 (24 November test week) and RK-06 (October coursework peak) moved increments and made test week acceptance-only.
+Ten risks carry probability, impact, mitigation, owner ([register](https://github.com/Et1enneee/comp3500-logistics/blob/main/logistics/docs/process/risks.md)). RK-03 (24 November test week) and RK-06 (October peak) moved increments; test week carried acceptance only.
 
 ## 10. Evidence
 
-Evidence in the repository: closures, logs, session rows, reviews, minutes, indexed by [the evidence index](https://github.com/Et1enneee/comp3500-logistics/blob/main/docs/evidence-index.md); baselines v0.1 → v0.4.2 and a gate that resolves links and checks the manifest.
+Evidence: closures, logs, session rows, reviews, minutes, indexed by [the evidence index](https://github.com/Et1enneee/comp3500-logistics/blob/main/docs/evidence-index.md); baselines v0.1 → v0.4.2; a gate resolves links and checks the manifest.
 
 ## Appendix: verification evidence
 

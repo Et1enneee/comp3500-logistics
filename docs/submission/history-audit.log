@@ -33,6 +33,8 @@ ac0fcf6a  2026-11-30  ok (230 files)      ok        ok      docs(process): state
 3e72301d  2026-11-30  ok (230 files)      ok        ok      docs(report): say that the four verification levels run au
 111c5ce1  2026-11-30  ok (230 files)      ok        ok      docs(report): rebuild the report around the six course mod
 0435d8f3  2026-11-30  ok (230 files)      ok        ok      docs(report): answer the cold read — baseline rule, valida
+0bfb7b3a  2026-11-30  ok (230 files)      ok        ok      docs(presentation): a new 19-slide deck with an 18-minute 
+6b21a079  2026-11-30  ok (230 files)      ok        ok      chore: hand the recording back to the team; keep the deck 
 
-Commits checked: 32; failures: 0
+Commits checked: 34; failures: 0
 PASS — every commit's manifest verifies, every PDF matches its digest, author and committer dates agree
